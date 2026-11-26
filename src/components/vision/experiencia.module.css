@@ -55,6 +55,24 @@
   line-height: 1.5;
 }
 
+.controles {
+  display: flex;
+  flex: none;
+  gap: 28px;
+  align-items: center;
+}
+
+.contador {
+  font-size: 18px;
+  font-weight: 600;
+  color: #6e868c;
+  font-variant-numeric: tabular-nums;
+}
+
+.contador span {
+  color: #f15a2e;
+}
+
 .flechas {
   display: flex;
   flex: none;
@@ -95,16 +113,28 @@
   transform: rotate(90deg);
 }
 
-/* ---------- Pasos: el activo (412px) arranca en y 325; los otros (344.9px) en y 351.5 ---------- */
+/* ---------- Pasos: el activo (412px) arranca en y 325; los otros (344.9px) en y 351.5 ----------
+   Carrusel: se ven tres pasos y avanza de a uno (cada paso inactivo ocupa 344.9 + 54 de separación). */
+
+/* Exactamente tres pasos: 412 + 2 × 344.9 + 2 × 54. */
+.viewport {
+  width: 1210px;
+  max-width: calc(100% - 126px);
+  margin: 68px 0 0 126px;
+  overflow: hidden;
+}
 
 .pasos {
+  --desplazamiento: 0;
   position: relative;
   display: flex;
   gap: 54px;
   align-items: flex-start;
   padding: 0;
-  margin: 68px 0 0 126px;
+  margin: 0;
   list-style: none;
+  transform: translateX(calc(var(--desplazamiento) * -398.927px));
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .paso {
@@ -153,7 +183,7 @@
 
 .pasoBoton:focus-visible {
   outline: 2px solid #f15a2e;
-  outline-offset: 6px;
+  outline-offset: -2px;
 }
 
 .imagen {
@@ -224,7 +254,41 @@
   transition: font-size 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Cierre de la línea de tiempo. */
+.jornada {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  max-width: 760px;
+  margin: 56px 0 0 126px;
+  padding: 18px 24px;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #003d4c;
+  background: #fff0eb;
+  border-radius: 18px;
+}
+
+.jornada strong {
+  font-weight: 700;
+  color: #f15a2e;
+}
+
+.jornadaIcono {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  color: #fff;
+  background: #f15a2e;
+  border-radius: 50%;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .pasos,
   .paso,
   .imagen,
   .numero,
@@ -237,7 +301,7 @@
 /* ---------- Responsive ---------- */
 
 @media (max-width: 1360px) {
-  .pasos {
+  .viewport {
     zoom: 0.9;
   }
 }
@@ -257,21 +321,31 @@
     display: none;
   }
 
-  /* Los tres pasos se ven completos, uno debajo del otro. */
-  .pasos {
-    flex-direction: column;
-    gap: 48px;
-    align-items: center;
-    margin: 48px 40px 0;
+  /* Tablet y celular: los pasos se deslizan con el dedo, todos completos. */
+  .viewport {
+    width: auto;
+    max-width: none;
+    margin: 40px 0 0;
+    padding: 0 40px 8px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 40px;
+    scrollbar-width: thin;
     zoom: 1;
+  }
+
+  .pasos {
+    gap: 24px;
+    transform: none;
   }
 
   .paso,
   .activo {
     --k: 1;
-    width: min(412px, 100%);
+    width: min(320px, 78vw);
     margin-top: 0;
     opacity: 1;
+    scroll-snap-align: start;
   }
 
   .paso .encabezado {
@@ -279,12 +353,16 @@
   }
 
   .paso .imagen {
-    border-radius: 40px;
+    border-radius: 0;
   }
 
   .pasoBoton,
-  .flechas {
+  .controles {
     display: none;
+  }
+
+  .jornada {
+    margin: 40px 40px 0;
   }
 }
 
@@ -302,7 +380,25 @@
     font-size: 17px;
   }
 
-  .pasos {
-    margin: 40px 16px 0;
+  .viewport {
+    padding: 0 16px 8px;
+    scroll-padding: 0 16px;
+  }
+
+  .numero {
+    font-size: 48px;
+  }
+
+  .pasoTitulo {
+    font-size: 20px;
+  }
+
+  .pasoTexto {
+    font-size: 16px;
+  }
+
+  .jornada {
+    margin: 32px 16px 0;
+    font-size: 15px;
   }
 }

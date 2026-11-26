@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { TutorSection } from "@/components/home/TutorSection";
 import { BeneficiosSection } from "@/components/vision/BeneficiosSection";
+import { ExperienciaSection } from "@/components/vision/ExperienciaSection";
 import { PilaresSection } from "@/components/vision/PilaresSection";
 import { PageTransition } from "@/components/motion/PageTransition";
 import { VisionHero } from "@/components/vision/VisionHero";
@@ -19,6 +20,7 @@ export default function VisionGeneralPage() {
         <VisionHero />
         <PilaresSection />
         <BeneficiosSection />
+        <ExperienciaSection />
         {/* Misma sección que en el home (Figma 972:2622 = 972:4227). */}
         <TutorSection />
       </main>

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useRef } from "react";
 
+import { Avatar } from "./Avatar";
 import styles from "./novedades.module.css";
 import { useAlLlegar } from "./useAlLlegar";
 
@@ -13,7 +14,12 @@ type Nota = {
   text: string;
   authors: string[];
   byline: string;
+  // Fecha de publicación y nota completa en sumunlatam.com.
+  date: string;
+  href: string;
 };
+
+const SITIO = "https://sumunlatam.com";
 
 const destacada: Nota = {
   image: {
@@ -27,6 +33,8 @@ const destacada: Nota = {
   text: "En esta Conversación SUMUN, el filósofo y pedagogo Gregorio Luri reflexiona sobre la cultura como el suelo donde arraiga la educación: un espacio donde los saberes no solo se adquieren, sino que se heredan y se reinterpretan.",
   authors: ["Gregorio Luri", "Ernesto Núñez"],
   byline: "Gregorio Luri | Ernesto Núñez",
+  date: "21 ene 2026",
+  href: `${SITIO}/la-cultura-como-suelo-del-aprendizaje/`,
 };
 
 const notas: Nota[] = [
@@ -39,9 +47,11 @@ const notas: Nota[] = [
     },
     tag: "Inteligencia curricular",
     title: "Conectar, pensar y educar en tiempos complejos",
+    date: "6 ago 2025",
+    href: `${SITIO}/conectar-pensar-y-educar-en-tiempos-complejos/`,
     text: "En un entorno global marcado por la incertidumbre y el cambio acelerado, la educación debe preparar a estudiantes capaces de pensar críticamente, actuar con autonomía y adaptarse con sentido. Esta propuesta invita a repensar el rol de la escuela como guía en medio de la complejidad contemporánea.",
     authors: ["Renato Opertti"],
-    byline: "Renato Operetti",
+    byline: "Renato Opertti",
   },
   {
     image: {
@@ -52,9 +62,11 @@ const notas: Nota[] = [
     },
     tag: "Inteligencia curricular",
     title: "Educación Glocal: entre lo local y lo global",
+    date: "4 ago 2025",
+    href: `${SITIO}/educacion-global-entre-lo-local-y-lo-global/`,
     text: "Frente a un mundo hiperconectado, surge el desafío de educar personas con mirada global pero firmemente ancladas en sus contextos. Este enfoque glocal propone una educación que integra lo tecnológico con lo cultural, y que potencia identidades sólidas en diálogo con el mundo.",
     authors: ["Renato Opertti"],
-    byline: "Renato Operetti",
+    byline: "Renato Opertti",
   },
 ];
 
@@ -62,16 +74,13 @@ function Meta({ nota, chica }: { nota: Nota; chica?: boolean }) {
   return (
     <div className={chica ? `${styles.meta} ${styles.metaChica}` : styles.meta}>
       <div className={styles.avatares}>
-        {/* Pendiente: fotos de avatar de cada autor. */}
         {nota.authors.map((author) => (
-          <span key={author} className={styles.avatar} aria-hidden="true" />
+          <Avatar key={author} nombre={author} className={styles.avatar} />
         ))}
       </div>
       <div>
         <p className={styles.byline}>{nota.byline}</p>
-        <p className={styles.fecha}>
-          11 Jan 2022 <span aria-hidden="true">•</span> 5 min
-        </p>
+        <p className={styles.fecha}>{nota.date}</p>
       </div>
     </div>
   );
@@ -114,7 +123,11 @@ export function NovedadesSection() {
             <div className={styles.cuerpo}>
               <div className={styles.textos}>
                 <span className={styles.tag}>{destacada.tag}</span>
-                <h3 className={styles.notaTitle}>{destacada.title}</h3>
+                <h3 className={styles.notaTitle}>
+                  <a className={styles.notaLink} href={destacada.href}>
+                    {destacada.title}
+                  </a>
+                </h3>
                 <p className={styles.notaText}>{destacada.text}</p>
               </div>
               <Meta nota={destacada} />
@@ -130,7 +143,11 @@ export function NovedadesSection() {
                 <div className={styles.cuerpoChico}>
                   <div className={styles.textos}>
                     <span className={`${styles.tag} ${styles.tagChico}`}>{nota.tag}</span>
-                    <h3 className={styles.notaTitleChico}>{nota.title}</h3>
+                    <h3 className={styles.notaTitleChico}>
+                      <a className={styles.notaLink} href={nota.href}>
+                        {nota.title}
+                      </a>
+                    </h3>
                     <p className={styles.notaTextChico}>{nota.text}</p>
                   </div>
                   <Meta nota={nota} chica />

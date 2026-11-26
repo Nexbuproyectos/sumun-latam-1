@@ -1,0 +1,308 @@
+/* "Experiencia Sumun" (2096:7114): 1439 × 1048, fondo #fcfdfe. */
+.section {
+  position: relative;
+  overflow: hidden;
+  background: #fcfdfe;
+}
+
+.stage {
+  position: relative;
+  max-width: 1439px;
+  margin: 0 auto;
+  padding: 113px 0 96px;
+}
+
+/* Franja naranja (línea de 45px con degradado #FBFBFB → #ED9A66) en y 539.5, desde x 74. */
+.franja {
+  position: absolute;
+  top: 517px;
+  left: 74px;
+  width: 1514px;
+  max-width: none;
+  height: 45px;
+  pointer-events: none;
+}
+
+.header {
+  display: flex;
+  gap: 32px;
+  align-items: flex-end;
+  justify-content: space-between;
+  width: 1200px;
+  max-width: calc(100% - 48px);
+  margin-left: 120px;
+}
+
+.titles {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  max-width: 768px;
+  color: #003d4c;
+}
+
+.title {
+  font-family: var(--font-figtree), sans-serif;
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 49px;
+  text-box: trim-both cap alphabetic;
+}
+
+.lead {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.flechas {
+  display: flex;
+  flex: none;
+  gap: 31px;
+}
+
+.flecha {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  cursor: pointer;
+  background: #f15a2e;
+  border: 1px solid #eee;
+  border-radius: 50px;
+  transition:
+    background-color 0.2s ease,
+    translate 0.2s ease;
+}
+
+.flecha:hover {
+  background: #d94a20;
+  translate: 0 -2px;
+}
+
+.flecha:focus-visible {
+  outline: 2px solid #003d4c;
+  outline-offset: 3px;
+}
+
+.flechaPrev {
+  transform: rotate(-90deg);
+}
+
+.flechaNext {
+  transform: rotate(90deg);
+}
+
+/* ---------- Pasos: el activo (412px) arranca en y 325; los otros (344.9px) en y 351.5 ---------- */
+
+.pasos {
+  position: relative;
+  display: flex;
+  gap: 54px;
+  align-items: flex-start;
+  padding: 0;
+  margin: 68px 0 0 126px;
+  list-style: none;
+}
+
+.paso {
+  /* Escala del paso: 1 en los inactivos, 1.1945 en el activo (412 / 344.9). */
+  --k: 1;
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: calc(32.421px * var(--k));
+  width: calc(344.927px * var(--k));
+  margin-top: 26.5px;
+  color: #003d4c;
+  opacity: 0.4;
+  transition:
+    width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    margin-top 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.35s ease;
+}
+
+.activo {
+  --k: 1.1945;
+  margin-top: 0;
+  opacity: 1;
+}
+
+.paso:not(.activo):hover {
+  opacity: 0.65;
+}
+
+/* Todo el paso es clickeable; el botón cubre la tarjeta. */
+.pasoBoton {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 0;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: 24px;
+}
+
+.activo .pasoBoton {
+  cursor: default;
+}
+
+.pasoBoton:focus-visible {
+  outline: 2px solid #f15a2e;
+  outline-offset: 6px;
+}
+
+.imagen {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 288 / 296;
+  border-radius: 0;
+  transition: border-radius 0.45s ease;
+}
+
+.activo .imagen {
+  border-radius: 63.438px;
+}
+
+.imagen img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.recorte img {
+  width: 93.02%;
+  max-width: none;
+  object-fit: cover;
+}
+
+.texto {
+  display: flex;
+  flex-direction: column;
+  gap: calc(14.409px * var(--k));
+  padding: 0 calc(36.024px * var(--k)) 0 calc(14.409px * var(--k));
+}
+
+.encabezado {
+  display: flex;
+  gap: calc(14.409px * var(--k));
+  align-items: flex-start;
+  font-weight: 700;
+  transition: color 0.3s ease;
+}
+
+.activo .encabezado {
+  color: #f15a2e;
+}
+
+.numero {
+  font-size: calc(59.625px * var(--k));
+  line-height: 1;
+  text-box: trim-both cap alphabetic;
+  transition: font-size 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pasoTitulo {
+  max-width: calc(220px * var(--k));
+  font-family: var(--font-manrope), sans-serif;
+  font-size: calc(22.515px * var(--k));
+  font-weight: 700;
+  line-height: 1.2;
+  text-box: trim-both cap alphabetic;
+  transition: font-size 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pasoTexto {
+  font-size: calc(18.012px * var(--k));
+  font-weight: 500;
+  line-height: 1.5;
+  transition: font-size 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paso,
+  .imagen,
+  .numero,
+  .pasoTitulo,
+  .pasoTexto {
+    transition: none;
+  }
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1360px) {
+  .pasos {
+    zoom: 0.9;
+  }
+}
+
+@media (max-width: 1100px) {
+  .stage {
+    padding: 96px 0 72px;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    margin: 0 40px;
+  }
+
+  .franja {
+    display: none;
+  }
+
+  /* Los tres pasos se ven completos, uno debajo del otro. */
+  .pasos {
+    flex-direction: column;
+    gap: 48px;
+    align-items: center;
+    margin: 48px 40px 0;
+    zoom: 1;
+  }
+
+  .paso,
+  .activo {
+    --k: 1;
+    width: min(412px, 100%);
+    margin-top: 0;
+    opacity: 1;
+  }
+
+  .paso .encabezado {
+    color: #f15a2e;
+  }
+
+  .paso .imagen {
+    border-radius: 40px;
+  }
+
+  .pasoBoton,
+  .flechas {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .header {
+    margin: 0 16px;
+  }
+
+  .title {
+    font-size: 34px;
+    line-height: 38px;
+  }
+
+  .lead {
+    font-size: 17px;
+  }
+
+  .pasos {
+    margin: 40px 16px 0;
+  }
+}

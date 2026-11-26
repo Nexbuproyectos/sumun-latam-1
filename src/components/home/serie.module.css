@@ -140,9 +140,10 @@
   background: linear-gradient(180deg, rgba(0, 61, 76, 0) 0%, rgba(0, 61, 76, 0.91) 73.75%, #003d4c 84.32%);
 }
 
+/* Anclado abajo (termina donde en Figma): los títulos largos crecen hacia arriba sin pisar el link. */
 .epTitle {
   position: absolute;
-  top: 312.75px;
+  bottom: 106px;
   left: 26.75px;
   width: 339px;
   margin: 0;

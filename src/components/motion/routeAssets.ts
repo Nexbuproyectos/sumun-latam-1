@@ -9,7 +9,9 @@
  * Cómo: se pide el HTML estático de la ruta (cacheado en el servidor) y se descargan:
  *  - las imágenes marcadas como principales (<link rel="preload"> que genera next/image con `preload`),
  *  - todas las imágenes de las dos primeras secciones (el hero y lo que asoma debajo),
- *  - las fuentes de la página.
+ *  - las fuentes de la página,
+ *  - su CSS y su JavaScript: al navegar, React no muestra la página nueva hasta tenerlos; si no estaban
+ *    en caché, la página vieja quedaba congelada de 0,5 a 2 s (medido con red lenta).
  * Las imágenes se bajan con `new Image()` usando el mismo srcset/sizes que la página real, así el
  * navegador elige la misma versión y después la toma de su caché.
  */
@@ -17,6 +19,7 @@
 const requested = new Map<string, Promise<void>>();
 const warmed = new Set<string>();
 const fonts = new Set<string>();
+const estaticos = new Set<string>();
 // Referencias vivas mientras descargan.
 const pending = new Set<HTMLImageElement>();
 
@@ -77,6 +80,59 @@ function warmFont(link: Element) {
   document.head.appendChild(copy);
 }
 
+// El CSS y el JS de Next tienen nombre con hash y caché inmutable: con bajarlos una vez alcanza.
+// Se saltean los que la página actual ya cargó.
+function warmStatic(href: string | null, as: "style" | "script") {
+  if (!href || !href.startsWith("/_next/static/") || estaticos.has(href)) {
+    return;
+  }
+  estaticos.add(href);
+  const selector = as === "style" ? `link[rel="stylesheet"][href="${CSS.escape(href)}"]` : `script[src="${CSS.escape(href)}"]`;
+  if (document.querySelector(selector)) {
+    return;
+  }
+  const copy = document.createElement("link");
+  copy.rel = "prefetch";
+  copy.as = as;
+  copy.href = href;
+  document.head.appendChild(copy);
+}
+
+/*
+ * Baja a la caché los archivos de todas las fuentes declaradas (solo el subset latino), sin activarlas.
+ * No usa FontFace.load(): eso deja document.fonts en "loading" y, si justo se navega, React espera a que
+ * terminen todas. Con el archivo en caché, cuando una página nueva usa ese peso carga al instante.
+ */
+export function prefetchFontFiles() {
+  for (const sheet of Array.from(document.styleSheets)) {
+    let rules: CSSRuleList;
+    try {
+      rules = sheet.cssRules;
+    } catch {
+      continue;
+    }
+    for (const rule of Array.from(rules)) {
+      if (!(rule instanceof CSSFontFaceRule)) {
+        continue;
+      }
+      const range = rule.style.getPropertyValue("unicode-range").toUpperCase().replace(/\s/g, "");
+      const latino = range === "" || range.startsWith("U+0-FF") || range.startsWith("U+??") || range.startsWith("U+0000-00FF");
+      const url = rule.style.getPropertyValue("src").match(/url\(["']?([^"')]+)["']?\)/)?.[1];
+      if (!latino || !url || fonts.has(url)) {
+        continue;
+      }
+      fonts.add(url);
+      const link = document.createElement("link");
+      link.rel = "prefetch";
+      link.as = "font";
+      link.type = "font/woff2";
+      link.crossOrigin = "anonymous";
+      link.href = url;
+      document.head.appendChild(link);
+    }
+  }
+}
+
 export function prefetchRouteAssets(href: string | null | undefined): Promise<void> {
   if (!href || typeof window === "undefined" || !canPrefetch()) {
     return Promise.resolve();
@@ -107,6 +163,8 @@ export function prefetchRouteAssets(href: string | null | undefined): Promise<vo
         warmImage(link.getAttribute("href"), link.getAttribute("imagesrcset"), link.getAttribute("imagesizes"));
       });
       doc.head.querySelectorAll('link[rel="preload"][as="font"]').forEach(warmFont);
+      doc.head.querySelectorAll('link[rel="stylesheet"]').forEach((link) => warmStatic(link.getAttribute("href"), "style"));
+      doc.querySelectorAll("script[src]").forEach((script) => warmStatic(script.getAttribute("src"), "script"));
       // Las dos primeras secciones: lo que se ve al entrar y lo que asoma justo debajo.
       Array.from(doc.querySelectorAll("main section"))
         .slice(0, 2)

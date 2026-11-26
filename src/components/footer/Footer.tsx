@@ -2,36 +2,42 @@ import Link from "next/link";
 
 import styles from "./footer.module.css";
 
+// Páginas que todavía viven solo en el sitio actual (WordPress).
+const SITIO = "https://sumunlatam.com";
+
 const columnas = [
   {
     title: "Nosotros",
     links: [
       { label: "Nuestro equipo", href: "/#equipo" },
       { label: "Identidad", href: "/identidad" },
+      { label: "Impacto social", href: "/impacto-social" },
     ],
   },
   {
     title: "Conversaciones Sumun",
     links: [
-      { label: "High tech", href: "/high-tech" },
       { label: "Inteligencia curricular", href: "/inteligencia-curricular" },
-      { label: "Cultura de alto desepeño", href: "/cultura-de-alto-desempeno" },
+      { label: "Menos pantallas, más tecnología", href: "/menos-pantallas-mas-tecnologia" },
+      { label: "Cultura de la evolución", href: "/cultura-de-la-evolucion" },
+      { label: "Inglés", href: "/ingles" },
     ],
   },
   {
     title: "Novedades",
     links: [
-      { label: "Sumun Data Center", href: "#" },
-      { label: "Sumun Home", href: "#" },
-      { label: "Sumun Office", href: "#" },
+      { label: "Sumun Data Center", href: `${SITIO}/sumun-data-center/` },
+      { label: "Sumun Home", href: `${SITIO}/sumun-home/` },
+      { label: "Sumun Office", href: `${SITIO}/sumun-office/` },
+      { label: "Prensa", href: `${SITIO}/prensa/` },
     ],
   },
 ];
 
 const legales = [
-  { label: "Políticas de privacidad", href: "#" },
-  { label: "Términos del servicio", href: "#" },
-  { label: "Ajustes de cookies", href: "#" },
+  { label: "Políticas de privacidad", href: `${SITIO}/politicas-de-privacidad/` },
+  { label: "Términos del servicio", href: `${SITIO}/terminos-del-servicio/` },
+  { label: "Ajustes de cookies", href: `${SITIO}/ajustes-de-cookies/` },
 ];
 
 export function Footer() {
@@ -105,7 +111,7 @@ export function Footer() {
             </ul>
           </div>
           <div className={styles.social}>
-            <a href="#" aria-label="Instagram">
+            <a href="https://www.instagram.com/sumunlatam/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
               <img loading="lazy" decoding="async"
                 src="/images/footer/instagram.svg"
                 alt=""
@@ -113,7 +119,7 @@ export function Footer() {
                 height={24}
               />
             </a>
-            <a href="#" aria-label="YouTube">
+            <a href="https://www.youtube.com/@SumunLatam" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
               <img loading="lazy" decoding="async"
                 src="/images/footer/youtube.svg"
                 alt=""

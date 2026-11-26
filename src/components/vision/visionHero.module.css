@@ -33,9 +33,10 @@
   height: 102.28%;
 }
 
+/* El texto nuevo (título y bajada más largos) crece hacia arriba: se ancla al pie del hero. */
 .copy {
   position: absolute;
-  top: 480px;
+  bottom: 72px;
   left: 59.14%;
   z-index: 2;
   display: flex;
@@ -185,6 +186,7 @@
   .copy {
     position: relative;
     top: auto;
+    bottom: auto;
     left: auto;
     width: auto;
     max-width: 560px;

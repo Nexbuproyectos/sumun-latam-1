@@ -37,7 +37,7 @@ export function CulturaHero() {
         </div>
 
         <div className={styles.copy}>
-          <p className={styles.tag}>Cultura de alto desempeño</p>
+          <p className={styles.tag}>Cultura de la evolución</p>
           <div className={styles.text}>
             <h1 id="cultura-hero-title" className={styles.title}>
               Mucho más que <br />

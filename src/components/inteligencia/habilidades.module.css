@@ -95,6 +95,43 @@
   line-height: 22px;
 }
 
+/* Más de tres ítems (Inteligencia Curricular tiene cinco): tarjetas más angostas y texto más chico. */
+.culturaListDensa {
+  gap: 12px;
+}
+
+.culturaListDensa > li {
+  padding: 0 12px;
+  font-size: 16px;
+  line-height: 21px;
+}
+
+/* Ítems con título y bajada (Cultura: "Piensa" / "Procesos cognitivos."). */
+.culturaItemStack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.culturaItemTitulo {
+  font-family: var(--font-figtree), sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 26px;
+}
+
+.culturaItemDetalle {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+  opacity: 0.85;
+}
+
+/* Sin la tarjeta de vidrio el bloque termina con la tarjeta principal (y 554). */
+.stageSinVidrio {
+  height: 580px;
+}
+
 /* Tarjeta de vidrio: desenfoca el corazón y la tarjeta de Cultura que quedan detrás. */
 .sinSumun {
   position: absolute;
@@ -114,6 +151,17 @@
 .sinSumunWide {
   top: 472px;
   width: 784px;
+}
+
+/* Cuatro ítems: la tarjeta crece y el bloque se alarga para que no pise la sección siguiente. */
+.sinSumunLarga {
+  top: 446px;
+  height: auto;
+  padding-bottom: 40px;
+}
+
+.stage:has(.sinSumunLarga) {
+  height: 750px;
 }
 
 .sinTitle {
@@ -208,7 +256,13 @@
     min-height: 120px;
   }
 
+  .stage:has(.sinSumunLarga),
+  .stageSinVidrio {
+    height: auto;
+  }
+
   .sinSumun {
+    top: auto;
     width: 100%;
     max-width: 544px;
     height: auto;

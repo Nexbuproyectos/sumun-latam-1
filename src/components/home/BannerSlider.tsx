@@ -44,7 +44,7 @@ export function BannerSlider({ slides }: { slides: BannerSlide[] }) {
 
   // Se piden con prioridad alta desde el <head>, antes de que el navegador llegue al <img>.
   const first = slides[0];
-  if (first) {
+  if (first?.imageUrl) {
     preload(first.imageUrl, { as: "image", fetchPriority: "high" });
     if (first.backgroundUrl) {
       preload(first.backgroundUrl, { as: "image", fetchPriority: "high" });
@@ -75,6 +75,23 @@ export function BannerSlider({ slides }: { slides: BannerSlide[] }) {
       cancelled = true;
     };
   }, []);
+
+  // Con el primer slide ya visible, se descargan las fotos de los demás para que entren sin cortes.
+  useEffect(() => {
+    if (!layersReady) {
+      return;
+    }
+    const mobile = window.matchMedia("(max-width: 1100px)").matches;
+    const pending = slides.slice(1).map((item) => {
+      const img = new Image();
+      img.decoding = "async";
+      img.src = item.fullImage ? (mobile ? item.fullImage.mobile : item.fullImage.desktop) : item.imageUrl;
+      return img;
+    });
+    return () => {
+      pending.length = 0;
+    };
+  }, [layersReady, slides]);
 
   useEffect(() => {
     if (!multi || paused || dragging) {
@@ -148,7 +165,9 @@ export function BannerSlider({ slides }: { slides: BannerSlide[] }) {
       onPointerUp={onPointerUp}
       onPointerCancel={onPointerUp}
     >
-      <div className={dragging ? styles.bannerDragging : styles.banner}>
+      <div
+        className={`${dragging ? styles.bannerDragging : styles.banner}${slide.fullImage ? ` ${styles.isFull}` : ""}`}
+      >
         <div ref={stageRef} className={styles.stage}>
           <div className={styles.decorClip} aria-hidden="true">
             <div className={`${styles.decor} ${styles.decorA}`}>
@@ -159,45 +178,57 @@ export function BannerSlider({ slides }: { slides: BannerSlide[] }) {
             </div>
           </div>
 
-          <div key={slide.id} className={styles.visual}>
-            {slide.backgroundUrl ? (
-              <div className={styles.fondo} aria-hidden="true">
-                <img src={slide.backgroundUrl} alt="" draggable={false} fetchPriority="high" data-layer />
+          {slide.fullImage ? (
+            <picture key={slide.id} className={styles.full}>
+              <source media="(max-width: 1100px)" srcSet={slide.fullImage.mobile} />
+              <img src={slide.fullImage.desktop} alt={slide.fullImage.alt} draggable={false} />
+            </picture>
+          ) : (
+            <div key={slide.id} className={styles.visual}>
+              {slide.backgroundUrl ? (
+                <div className={styles.fondo} aria-hidden="true">
+                  <img src={slide.backgroundUrl} alt="" draggable={false} fetchPriority="high" data-layer />
+                </div>
+              ) : null}
+              <div className={styles.objetoBox}>
+                <img
+                  className={styles.objeto}
+                  src={slide.imageUrl}
+                  alt={slide.imageAlt}
+                  draggable={false}
+                  fetchPriority="high"
+                  data-layer
+                />
               </div>
-            ) : null}
-            <div className={styles.objetoBox}>
-              <img
-                className={styles.objeto}
-                src={slide.imageUrl}
-                alt={slide.imageAlt}
-                draggable={false}
-                fetchPriority="high"
-                data-layer
-              />
+              <div className={styles.visualFade} />
+              <img className={`${styles.dotCyan} ${styles.dotCyanA}`} src="/images/banner/punto.svg" alt="" />
+              <img className={`${styles.dotCyan} ${styles.dotCyanB}`} src="/images/banner/punto.svg" alt="" />
+              <img className={`${styles.dotCyan} ${styles.dotCyanC}`} src="/images/banner/punto.svg" alt="" />
             </div>
-            <div className={styles.visualFade} />
-            <img className={`${styles.dotCyan} ${styles.dotCyanA}`} src="/images/banner/punto.svg" alt="" />
-            <img className={`${styles.dotCyan} ${styles.dotCyanB}`} src="/images/banner/punto.svg" alt="" />
-            <img className={`${styles.dotCyan} ${styles.dotCyanC}`} src="/images/banner/punto.svg" alt="" />
-          </div>
+          )}
 
-          {/* Tramo delantero del anillo: pasa por delante del niño y tapa el corte inferior (Mask group en Figma). */}
-          <div className={styles.anilloFrente} aria-hidden="true">
-            <img src="/images/banner/anillo-frente.webp" alt="" draggable={false} fetchPriority="high" data-layer />
-          </div>
+          {/* Solo en la composición original: tramo delantero del anillo (pasa por delante del niño, Mask group en Figma) y puntos sueltos. */}
+          {slide.fullImage ? null : (
+            <>
+              <div className={styles.anilloFrente} aria-hidden="true">
+                <img src="/images/banner/anillo-frente.webp" alt="" draggable={false} fetchPriority="high" data-layer />
+              </div>
+              <img className={`${styles.dotCyan} ${styles.dotCyanD}`} src="/images/banner/punto.svg" alt="" />
+              <img className={`${styles.dotCyan} ${styles.dotCyanE}`} src="/images/banner/punto.svg" alt="" />
+              <img className={`${styles.dotCyan} ${styles.dotCyanF}`} src="/images/banner/punto.svg" alt="" />
+            </>
+          )}
 
-          <img className={`${styles.dotCyan} ${styles.dotCyanD}`} src="/images/banner/punto.svg" alt="" />
-          <img className={`${styles.dotCyan} ${styles.dotCyanE}`} src="/images/banner/punto.svg" alt="" />
-          <img className={`${styles.dotCyan} ${styles.dotCyanF}`} src="/images/banner/punto.svg" alt="" />
-
-          <div key={`${slide.id}-copy`} className={styles.copy}>
+          <div key={`${slide.id}-copy`} className={slide.compact ? `${styles.copy} ${styles.copyCompact}` : styles.copy}>
             <div className={styles.stack}>
+              {slide.eyebrow ? <p className={styles.eyebrow}>{slide.eyebrow}</p> : null}
               <PortableText value={slide.title} components={titleComponents} />
               <PortableText value={slide.text} components={textComponents} />
             </div>
             <a
               className={styles.button}
               href={slide.buttonHref}
+              {...(slide.buttonHref.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               onClick={(event) => {
                 if (moved.current) {
                   event.preventDefault();

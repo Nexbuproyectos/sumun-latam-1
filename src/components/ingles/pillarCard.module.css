@@ -1,0 +1,51 @@
+.card {
+  display: flex;
+  gap: 13px;
+  align-items: flex-start;
+  padding: 18.14px;
+  background: #fff;
+  border: 0.907px solid #d7e4e7;
+  border-radius: 20px;
+}
+
+.badge {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 38.093px;
+  height: 38.093px;
+  background: #ddf3f7;
+  border: 0.907px solid #b9e1e8;
+  border-radius: 10.884px;
+}
+
+.badge img {
+  display: block;
+  width: 17.523px;
+  height: 17.523px;
+}
+
+.content {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  gap: 5.442px;
+  min-width: 0;
+  color: #004656;
+}
+
+.title {
+  font-family: var(--font-figtree), sans-serif;
+  font-size: 16.326px;
+  font-weight: 700;
+}
+
+.text {
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.bold {
+  font-weight: 700;
+}

@@ -1,21 +1,31 @@
-/* Bloque de Figma: 1179 de ancho en (128, 4205); tarjeta de 1179 × 498. */
+/* Ruta pedagógica interactiva (Figma "Sumun – ext", Inteligencia Curricular, 2096:4938 + 2096:4578).
+   La ilustración mide 1420 × 877.9; todo lo que va encima se escala con --u (1 unidad del lienzo). */
 .section {
-  max-width: 1179px;
-  margin: 110px auto 0;
-  padding: 0 16px 193px;
-  box-sizing: content-box;
-  transform: translateX(-2px);
+  padding-top: 112px;
+  overflow: hidden;
 }
 
-.intro {
+/* ---------- Encabezado (2096:4938): 1179 de ancho en x 128 ---------- */
+
+.header {
+  display: flex;
+  gap: 32px;
+  align-items: flex-end;
+  justify-content: space-between;
+  max-width: 1179px;
+  margin: 0 auto 0 max(24px, calc((100% - 1439px) / 2 + 128px));
+  margin-right: max(24px, calc((100% - 1439px) / 2 + 132px));
+}
+
+.titles {
   display: flex;
   flex-direction: column;
   gap: 36px;
+  max-width: 905px;
   color: #003d4c;
 }
 
 .title {
-  margin: 0;
   font-family: var(--font-figtree), sans-serif;
   font-size: 48px;
   font-weight: 600;
@@ -24,356 +34,431 @@
 }
 
 .lead {
-  margin: 0;
-  font-family: var(--font-manrope), sans-serif;
+  max-width: 760px;
   font-size: 22px;
   font-weight: 600;
   line-height: 26px;
   text-box: trim-both cap alphabetic;
 }
 
-.card {
-  position: relative;
-  height: 498px;
-  margin-top: 50px;
-  overflow: hidden;
-  border-radius: 20px;
-  background: #006678;
-}
-
-.slide {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  visibility: hidden;
-  transition:
-    opacity 0.7s ease,
-    visibility 0s linear 0.7s;
-}
-
-.slideActive {
-  opacity: 1;
-  visibility: visible;
-  transition: opacity 0.7s ease;
-}
-
-.foto {
-  position: absolute;
-  pointer-events: none;
-}
-
-.foto img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.fotoPartida {
-  top: -135px;
-  left: 0;
-  width: 1767px;
-  height: 993.94px;
-}
-
-/* En Figma estas dos fotos están espejadas horizontalmente. */
-.fotoEstaciones {
-  top: -168px;
-  left: calc(50% - 94.94px - 684.56px);
-  width: 1369.13px;
-  height: 722px;
-  transform: scaleX(-1);
-}
-
-.fotoLlegada {
-  top: calc(50% - 0.13px - 310.87px);
-  left: 0;
-  width: 1179px;
-  height: 621.74px;
-  transform: scaleX(-1);
-}
-
-.tinte {
-  position: absolute;
-  top: -12px;
-  left: -35px;
-  width: 1341px;
-  height: 535px;
-  background: #43bbe8;
-  opacity: 0.2;
-}
-
-.degradadoIzq,
-.degradadoDer {
-  position: absolute;
-  top: 0;
-  height: 498px;
-  backdrop-filter: blur(4px);
-}
-
-/* En Figma el desenfoque de fondo se atenúa con la transparencia del degradado: se emula con una máscara. */
-.degradadoIzq {
-  left: 0;
-  width: 720px;
-  background: linear-gradient(90deg, rgba(0, 61, 76, 0.8) 0%, rgba(0, 61, 76, 0) 100%);
-  -webkit-mask-image: linear-gradient(90deg, #000 0%, transparent 100%);
-  mask-image: linear-gradient(90deg, #000 0%, transparent 100%);
-}
-
-.degradadoDer {
-  right: 0;
-  width: 920px;
-  background: linear-gradient(270deg, rgba(0, 61, 76, 0.8) 0%, rgba(0, 61, 76, 0) 100%);
-  -webkit-mask-image: linear-gradient(270deg, #000 0%, transparent 100%);
-  mask-image: linear-gradient(270deg, #000 0%, transparent 100%);
-}
-
-/* Líneas punteadas del recorrido */
-.linea {
-  position: absolute;
-  max-width: none;
-  pointer-events: none;
-}
-
-.linea_partida {
-  top: 127.5px;
-  left: 186px;
-}
-
-.linea_estaciones {
-  top: 127.5px;
-  left: -496px;
-}
-
-.linea_estaciones_b {
-  top: 127.5px;
-  left: 646px;
-  transform: scaleY(-1);
-}
-
-.linea_llegada {
-  top: 108px;
-  left: -910px;
-  transform: scaleX(-1);
-}
-
-.contenido {
-  position: absolute;
-  top: 50%;
-  z-index: 1;
+.flechas {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  color: #fefefe;
-  transform: translateY(-50%);
+  flex: none;
+  gap: 31px;
 }
 
-.contenido_partida {
-  left: 80px;
-  gap: 50px;
-  width: 585px;
-  margin-top: 0.5px;
-}
-
-.contenido_estaciones {
-  left: 521px;
-  gap: 50px;
-  width: 585px;
-  margin-top: 6.5px;
-}
-
-.contenido_llegada {
-  left: 106px;
-  gap: 26px;
-  width: 646px;
-  margin-top: -0.5px;
-}
-
-.icono {
+.flecha {
   display: flex;
-  flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  box-sizing: border-box;
-  width: 100px;
-  height: 100px;
-  border: 1px solid #fff;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  cursor: pointer;
+  background: #f15a2e;
+  border: 1px solid #eee;
+  border-radius: 50px;
+  transition:
+    background-color 0.2s ease,
+    translate 0.2s ease;
+}
+
+.flecha:hover {
+  background: #d94a20;
+  translate: 0 -2px;
+}
+
+.flecha:focus-visible {
+  outline: 2px solid #003d4c;
+  outline-offset: 3px;
+}
+
+.flechaPrev {
+  transform: rotate(-90deg);
+}
+
+.flechaNext {
+  transform: rotate(90deg);
+}
+
+/* ---------- Escena: el lienzo arranca 236px debajo del encabezado ---------- */
+
+.stage {
+  position: relative;
+  max-width: 1439px;
+  margin: 26px auto 0;
+  /* La ilustración ocupa 1420 de los 1439 del frame: el contenedor mide exactamente el lienzo. */
+  padding-right: calc(19 / 1439 * 100%);
+  container-type: inline-size;
+}
+
+.scroller {
+  width: 100%;
+}
+
+.scene {
+  --u: calc(100cqw / 1420);
+  position: relative;
+  width: 100%;
+  max-width: 1420px;
+  aspect-ratio: 1420 / 877.9144;
+}
+
+.ruta {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+.linea {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.linea polyline {
+  fill: none;
+  stroke: #003d4c;
+  stroke-width: 1;
+  stroke-dasharray: 12 12;
+  vector-effect: non-scaling-stroke;
+}
+
+/* ---------- Marcadores ---------- */
+
+.marcadores {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.item {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.marcador {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  transform: translate(-50%, -50%);
+}
+
+.marcador:focus-visible {
+  outline: none;
+}
+
+.marcador:focus-visible .nucleo {
+  outline: 2px solid #f15a2e;
+  outline-offset: 3px;
+}
+
+/* Glow (243 × 239, #DAF5FE al 70% con opacidad 40%) y halo (165.5 × 164, #E3F2F7 al 30%): solo en el activo. */
+.glow,
+.halo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  pointer-events: none;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.1);
-  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.1);
-  backdrop-filter: blur(2px);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.4);
+  transition:
+    opacity 0.35s ease,
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.etapaTitle {
-  margin: 0;
+.glow {
+  width: calc(243 * var(--u));
+  height: calc(239 * var(--u));
+  background: rgba(218, 245, 254, 0.7);
+}
+
+.halo {
+  width: calc(165.547 * var(--u));
+  height: calc(164 * var(--u));
+  background: #e3f2f7;
+}
+
+.activo .glow {
+  opacity: 0.4;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.activo .halo {
+  opacity: 0.3;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Marcador chico: 42px, #003D4C (estación 1) o #BE4724 (estación 2), número blanco de 30.9px. */
+.nucleo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(42.015 * var(--u));
+  height: calc(42.015 * var(--u));
   font-family: var(--font-figtree), sans-serif;
-  font-size: 48px;
+  font-size: calc(30.943 * var(--u));
   font-weight: 600;
-  line-height: 49px;
-  text-box: trim-both cap alphabetic;
+  line-height: 1;
+  color: #fff;
+  background: #003d4c;
+  border-radius: 50%;
+  box-shadow: 0 calc(4 * var(--u)) calc(10 * var(--u)) rgba(0, 61, 76, 0.18);
+  transition:
+    width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    font-size 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.25s ease,
+    color 0.25s ease,
+    scale 0.2s ease;
 }
 
-.texto,
-.textoLlegada,
-.textoItem {
-  margin: 0;
-  font-family: var(--font-figtree), sans-serif;
-  font-weight: 400;
-  text-box: trim-both cap alphabetic;
+.naranja .nucleo {
+  background: #be4724;
 }
 
-.texto {
-  font-size: 30px;
-  line-height: 30px;
+.marcador:hover .nucleo {
+  scale: 1.1;
 }
 
-.textoLlegada {
-  font-size: 30px;
-  line-height: normal;
+/* Activo: círculo de 76px #DAF5FE con el número de 69.9px en #003D4C. */
+.activo .nucleo {
+  width: calc(76 * var(--u));
+  height: calc(76 * var(--u));
+  font-size: calc(69.919 * var(--u));
+  color: #003d4c;
+  background: #daf5fe;
+  box-shadow: none;
+}
+
+.activo:hover .nucleo {
+  scale: 1;
+}
+
+/* Punto de partida / llegada: etiqueta sobre cada edificio. */
+.etapa .nucleo {
+  width: auto;
+  height: auto;
+  padding: calc(8 * var(--u)) calc(16 * var(--u));
+  font-family: var(--font-manrope), sans-serif;
+  font-size: calc(15 * var(--u));
+  font-weight: 700;
   white-space: nowrap;
+  border-radius: 999px;
 }
 
-.textoItem {
-  font-size: 26px;
-  line-height: normal;
+.etapa.activo .nucleo {
+  width: auto;
+  height: auto;
+  font-size: calc(15 * var(--u));
 }
 
-.textoItem strong {
+/* ---------- Panel (insignia en (236, 78); texto en (300, 61), 296 de ancho) ---------- */
+
+.panel {
+  --u: calc(100cqw / 1420);
+  position: absolute;
+  top: calc(61 * var(--u));
+  left: calc(236 * var(--u));
+  display: flex;
+  gap: calc(10 * var(--u));
+  align-items: flex-start;
+  width: calc(400 * var(--u));
+  color: #003d4c;
+}
+
+.badge {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: calc(54 * var(--u));
+  height: calc(54 * var(--u));
+  margin-top: calc(17 * var(--u));
+  font-family: var(--font-figtree), sans-serif;
+  font-size: calc(37.652 * var(--u));
+  font-weight: 600;
+  line-height: 1;
+  background: #daf5fe;
+  border-radius: 50%;
+}
+
+.badgeIcon {
+  width: 55%;
+  height: 55%;
+  background: #003d4c;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+}
+
+.panelBody {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  animation: entrar 0.35s ease;
+}
+
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.etiqueta {
+  font-family: var(--font-figtree), sans-serif;
+  font-size: calc(20.142 * var(--u));
+  font-weight: 600;
+  line-height: 1.02;
+}
+
+.panelTitle {
+  margin-top: calc(10 * var(--u));
+  font-family: var(--font-figtree), sans-serif;
+  font-size: calc(37.657 * var(--u));
+  font-weight: 600;
+  line-height: 1.02;
+}
+
+.panelText {
+  display: flex;
+  flex-direction: column;
+  gap: calc(6 * var(--u));
+  max-width: calc(320 * var(--u));
+  margin-top: calc(14 * var(--u));
+  font-size: calc(14 * var(--u));
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.panelText strong {
   font-weight: 700;
 }
 
-.textoItem b {
-  font-weight: 800;
+.recursos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(6 * var(--u));
+  max-width: calc(330 * var(--u));
+  padding: 0;
+  margin: calc(14 * var(--u)) 0 0;
+  list-style: none;
 }
 
-/* Navegación entre etapas (no está en Figma: se agrega para poder elegir la etapa). */
-.pasos {
-  display: flex;
-  gap: 12px;
-  justify-content: center;
-  margin-top: 24px;
-}
-
-.paso {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  padding: 8px 16px 8px 8px;
-  border: 1px solid #d5e3e6;
-  border-radius: 100px;
+.recursos li {
+  padding: calc(4 * var(--u)) calc(10 * var(--u));
+  font-size: calc(12 * var(--u));
+  font-weight: 700;
+  color: #0083af;
   background: #fff;
-  color: #006678;
-  font-family: var(--font-manrope), sans-serif;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  transition:
-    background-color 0.2s ease,
-    color 0.2s ease,
-    border-color 0.2s ease;
+  border: 1px solid #c9e3e8;
+  border-radius: 999px;
 }
 
-.paso:hover {
-  border-color: #006678;
+@media (prefers-reduced-motion: reduce) {
+  .glow,
+  .halo,
+  .nucleo {
+    transition: none;
+  }
+
+  .panelBody {
+    animation: none;
+  }
 }
 
-.pasoActivo {
-  border-color: #006678;
-  background: #006678;
-  color: #fff;
-}
-
-.pasoNum {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: rgba(0, 102, 120, 0.12);
-  font-size: 12px;
-}
-
-.pasoActivo .pasoNum {
-  background: rgba(255, 255, 255, 0.2);
-}
+/* ---------- Responsive ---------- */
 
 @media (max-width: 1100px) {
   .section {
-    margin-top: 80px;
-    padding-bottom: 120px;
-    transform: none;
+    padding-top: 96px;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    margin: 0 40px;
   }
 
   .title {
-    font-size: 34px;
-    line-height: 38px;
+    font-size: 36px;
+    line-height: 40px;
   }
 
   .lead {
     font-size: 18px;
     line-height: 24px;
   }
+}
 
-  .card {
-    height: 560px;
+/* Mobile: la ruta se desliza en horizontal (para que los números se puedan tocar)
+   y el panel pasa abajo con tamaños fijos. */
+@media (max-width: 800px) {
+  .header {
+    margin: 0 16px;
   }
 
-  .degradadoIzq,
-  .degradadoDer {
-    right: 0;
-    left: 0;
-    width: auto;
-    background: rgba(0, 61, 76, 0.6);
+  .title {
+    font-size: 30px;
+    line-height: 34px;
+  }
+
+  .stage {
+    padding-right: 0;
+    container-type: normal;
+  }
+
+  .scroller {
+    overflow-x: auto;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Sin el panel encima, la franja superior del lienzo queda vacía: se recorta. */
+  .scene {
+    --u: calc(900px / 1420);
+    width: 900px;
+    margin-top: calc(-80 * var(--u));
   }
 
   .linea {
     display: none;
   }
 
-  .contenido,
-  .contenido_partida,
-  .contenido_estaciones,
-  .contenido_llegada {
-    right: 24px;
-    left: 24px;
-    gap: 20px;
+  .panel {
+    --u: 1px;
+    position: static;
     width: auto;
+    margin: 8px 16px 0;
+    padding: 24px 20px;
+    background: #fff;
+    border: 1px solid #e2ebef;
+    border-radius: 20px;
   }
 
-  .icono {
-    width: 64px;
-    height: 64px;
+  .badge {
+    margin-top: 0;
   }
 
-  .icono img {
-    width: 32px;
-    height: 32px;
+  .panelText,
+  .recursos {
+    max-width: none;
   }
 
-  .etapaTitle {
-    font-size: 32px;
-    line-height: 34px;
-  }
-
-  .texto,
-  .textoLlegada {
-    font-size: 20px;
-    line-height: 24px;
-    white-space: normal;
-  }
-
-  .textoItem {
-    font-size: 17px;
-  }
-
-  .pasos {
-    flex-wrap: wrap;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .slide,
-  .slideActive {
-    transition: none;
+  .panelText {
+    font-size: 15px;
   }
 }

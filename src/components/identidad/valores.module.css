@@ -432,6 +432,14 @@
   line-height: 26px;
 }
 
+/* Misión y Visión: un solo párrafo, con más aire que el texto de cada valor. */
+.declaracion {
+  margin-top: 32px;
+  max-width: 520px;
+  font-size: 22px;
+  line-height: 32px;
+}
+
 /* Flotación sutil y continua de burbujas e íconos; cada grupo con su desfase. */
 @keyframes flotar {
   50% {

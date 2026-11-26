@@ -149,16 +149,33 @@ html {
   pointer-events: none;
 }
 
+/*
+ * La página nueva aparece ENCIMA de la que sale, y la vieja sigue visible debajo hasta que la nueva
+ * ya la cubre. Antes las dos se desvanecían a la vez y en el medio se veía el fondo claro del sitio.
+ */
+::view-transition-group(.page-exit) {
+  z-index: 1;
+}
+
+::view-transition-group(.page-enter) {
+  z-index: 2;
+}
+
 ::view-transition-old(.page-exit) {
-  animation: page-out 0.35s cubic-bezier(0.4, 0, 1, 1) both;
+  animation: page-out 0.55s cubic-bezier(0.4, 0, 0.2, 1) both;
 }
 
 ::view-transition-new(.page-enter) {
-  animation: page-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+  animation: page-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Sin filter: blur: desenfocar una captura de pantalla completa es carísimo para la GPU y da tirones. */
+/* Sin filter: blur: desenfocar una captura de pantalla completa es carísimo para la GPU y da tirones.
+   La vieja solo se corre un poco; recién se apaga al final, cuando la nueva ya está opaca. */
 @keyframes page-out {
+  75% {
+    opacity: 1;
+  }
+
   to {
     opacity: 0;
     translate: 0 -16px;
@@ -172,6 +189,16 @@ html {
     translate: 0 28px;
     scale: 0.99;
   }
+}
+
+/* Al hacer click en un link, la página actual empieza a subir enseguida (sin esperar a que llegue la
+   nueva). La transición sigue desde ahí, así la espera de red se ve como parte del movimiento. */
+[data-page] {
+  transition: translate 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-page][data-saliendo] {
+  translate: 0 -10px;
 }
 
 /* Imágenes que todavía no cargaron: invisibles hasta que llegan y entonces aparecen con un fundido (ImageFade). */
@@ -205,6 +232,10 @@ img[data-img-fade="in"] {
   [data-parallax],
   .scroll-progress {
     animation: none !important;
+  }
+
+  [data-page][data-saliendo] {
+    translate: none;
   }
 
   ::view-transition-old(*),

@@ -7,11 +7,37 @@ import styles from "./serie.module.css";
 
 const H = "/images/home-extra";
 
-// En Figma los tres episodios repiten el mismo contenido (placeholder).
+// Serie documental de sumunlatam.com (del más nuevo al primero). Las fotos son las miniaturas de cada video en YouTube.
+const SITIO = "https://sumunlatam.com";
 const episodios = [
-  { id: "ep-1", title: "Episodio 1:", subtitle: "¿Cómo surgen las ideas que revolucionan la educación?", href: "#" },
-  { id: "ep-2", title: "Episodio 1:", subtitle: "¿Cómo surgen las ideas que revolucionan la educación?", href: "#" },
-  { id: "ep-3", title: "Episodio 1:", subtitle: "¿Cómo surgen las ideas que revolucionan la educación?", href: "#" },
+  {
+    id: "ep-4",
+    title: "Episodio 4:",
+    subtitle: "Sumun impulsa el aprendizaje y pensamiento crítico con datos e IA en los colegios",
+    image: "/images/serie/episodio-4.webp",
+    href: `${SITIO}/episodio-4-sumun-impulsa-el-aprendizaje-y-pensamiento-critico-con-datos-e-ia-en-los-colegios/`,
+  },
+  {
+    id: "ep-3",
+    title: "Episodio 3:",
+    subtitle: "Sumun Hackeando la Ciudad Santiago de Chile",
+    image: "/images/serie/episodio-3.webp",
+    href: `${SITIO}/episodio-3-sumun-se-toma-la-ciudad-de-santiago-de-chile/`,
+  },
+  {
+    id: "ep-2",
+    title: "Episodio 2:",
+    subtitle: "Mesa Nacional de Educación en Colombia",
+    image: "/images/serie/episodio-2.webp",
+    href: `${SITIO}/episodio-2-lanzamiento-de-sumun-el-impacto-en-el-contexto-educativo-colombiano/`,
+  },
+  {
+    id: "ep-1",
+    title: "Episodio 1:",
+    subtitle: "El origen de una nueva revolución educativa",
+    image: "/images/serie/episodio-1.webp",
+    href: `${SITIO}/episodio-1-como-surgen-las-ideas-que-revolucionan-la-educacion/`,
+  },
 ];
 
 export function SerieSection() {
@@ -29,7 +55,7 @@ export function SerieSection() {
           </h2>
         </div>
 
-        <a href="#" className={`btn ${styles.verSerie}`}>
+        <a href="https://www.youtube.com/@SumunLatam" target="_blank" rel="noopener noreferrer" className={`btn ${styles.verSerie}`}>
           Ver serie completa
           <img loading="lazy" decoding="async" src={`${H}/flecha-diagonal.svg`} alt="" width={24.1502} height={24.1502} />
         </a>
@@ -46,7 +72,7 @@ export function SerieSection() {
                   inert={!visible}
                 >
                   <div className={styles.foto} aria-hidden="true">
-                    <Image src={`${H}/episodio.jpg`} width={1548} height={1012} sizes="725px" alt="" />
+                    <Image src={ep.image} width={1280} height={720} sizes="725px" alt="" />
                   </div>
                   <span className={styles.velo} aria-hidden="true" />
                   <span className={styles.degradado} aria-hidden="true" />
@@ -95,7 +121,8 @@ export function SerieSection() {
             que haga la vida más comprensible, significativa y valiosa para las
             nuevas generaciones.
           </p>
-          <a className={styles.convLink} href="#">
+          {/* Video de cierre que explica Conversaciones Sumun (pedido en Figma, oct. 2026). */}
+          <a className={styles.convLink} href="https://youtu.be/__MBNw_oRNE" target="_blank" rel="noopener noreferrer">
             Ver video
             <img loading="lazy" decoding="async" src={`${H}/link-blanco-b.svg`} alt="" width={13.414} height={13.414} />
           </a>

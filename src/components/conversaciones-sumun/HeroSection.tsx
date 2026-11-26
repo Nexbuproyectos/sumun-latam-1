@@ -5,7 +5,7 @@ import styles from "./hero.module.css";
 const burbujas = [
   {
     className: styles.cultura,
-    title: "Cultura de alto desempeño",
+    title: "Cultura de la evolución",
     text: "Inspiramos el cambio y el liderazgo colectivo.",
   },
   {
@@ -25,9 +25,14 @@ export function HeroSection() {
     <section className={styles.section} aria-labelledby="conversaciones-title">
       <div className={styles.texts}>
         <p className={styles.eyebrow}>Un espacio para el diálogo transformador</p>
-        {/* Provisorio: va el logo "CONVERSACIONES | SUMUN" (image-10.png, 500 × 41.69). */}
+        {/* Logo "CONVERSACIONES | SUMUN" de Figma (image 1, 500 × 41.69). */}
         <h1 id="conversaciones-title" className={styles.logo}>
-          Conversaciones | Sumun
+          <img
+            src="/images/conversaciones-sumun/logo-conversaciones.webp"
+            alt="Conversaciones | Sumun"
+            width={500}
+            height={41.69}
+          />
         </h1>
         <p className={styles.lead}>
           Conversaciones SUMUN reúne voces expertas de Latinoamérica para

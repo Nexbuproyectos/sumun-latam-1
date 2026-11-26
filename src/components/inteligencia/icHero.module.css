@@ -39,9 +39,10 @@
   height: 93.99%;
 }
 
+/* El título nuevo es más largo: el texto se ancla al pie del hero y crece hacia arriba. */
 .copy {
   position: absolute;
-  top: 459px;
+  bottom: 72px;
   left: 59.97%;
   z-index: 1;
   display: flex;
@@ -74,9 +75,9 @@
 .title {
   margin: 0;
   font-family: var(--font-figtree), sans-serif;
-  font-size: 54px;
+  font-size: 48px;
   font-weight: 600;
-  line-height: 58px;
+  line-height: 52px;
   text-box: trim-both cap alphabetic;
 }
 
@@ -121,6 +122,7 @@
   .copy {
     position: relative;
     top: auto;
+    bottom: auto;
     left: auto;
     width: auto;
     max-width: 560px;

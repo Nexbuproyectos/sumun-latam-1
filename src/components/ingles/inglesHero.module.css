@@ -1,0 +1,342 @@
+/* Hero de Inglés (2096:6516): 1439 × 889, fondo #f2f5fc. */
+.section {
+  position: relative;
+  overflow: hidden;
+  background: #f2f5fc;
+}
+
+.stage {
+  position: relative;
+  max-width: 1439px;
+  height: 889px;
+  margin: 0 auto;
+}
+
+/* Elemento 3D al 4%: caja de 1117.7 × 1108.9 en (-425.5, 435); dentro, 872.5 × 703.1 girado 42.78°. */
+.decor {
+  position: absolute;
+  top: 435px;
+  left: -425.5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1117.7px;
+  height: 1108.9px;
+  pointer-events: none;
+}
+
+.decorInner {
+  position: relative;
+  flex: none;
+  overflow: hidden;
+  width: 872.5px;
+  height: 703.1px;
+  opacity: 0.04;
+  transform: rotate(42.78deg);
+}
+
+.decorInner img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 120.87%;
+  max-width: none;
+  height: 100%;
+}
+
+/* Texto: 523.8px de ancho en x 125.2, centrado en y 459. */
+.copy {
+  position: absolute;
+  top: calc(50% + 14.43px);
+  left: 125.2px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  align-items: flex-start;
+  width: 523.8px;
+  transform: translateY(-50%);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: #003d4c;
+}
+
+.title {
+  width: 523px;
+  max-width: 100%;
+  font-family: var(--font-figtree), sans-serif;
+  font-size: 54px;
+  font-weight: 700;
+  line-height: 54px;
+}
+
+.lead {
+  width: 446px;
+  max-width: 100%;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.18px;
+}
+
+.lead strong {
+  font-weight: 700;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 50.851px;
+  padding: 12.925px 22.158px;
+  font-size: 16.618px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #0095cd;
+  white-space: nowrap;
+  background: #fff;
+  border: 1px solid #89d5f1;
+  border-radius: 92.324px;
+}
+
+/* ---------- Escena ---------- */
+
+.visual {
+  position: absolute;
+  inset: 0;
+}
+
+.scene {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1439px;
+  height: 889px;
+}
+
+.decorativos {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.circulo {
+  position: absolute;
+  top: 257px;
+  left: 644px;
+  width: 842px;
+  height: 842px;
+}
+
+.punto {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+}
+
+.p1 {
+  top: 297px;
+  left: 733px;
+}
+
+.p2 {
+  top: 763px;
+  left: 528px;
+}
+
+.p3 {
+  top: 340px;
+  left: 754px;
+}
+
+/* Onda que cruza abajo: caja de 1618.4 × 811.2 en (-17.6, 408.5); dentro, 1546.7 × 567.1 girada -9.36°. */
+.ondaBaja {
+  position: absolute;
+  top: 408.53px;
+  left: -17.63px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1618.393px;
+  height: 811.152px;
+}
+
+.ondaBajaInner {
+  position: relative;
+  flex: none;
+  overflow: hidden;
+  width: 1546.747px;
+  height: 567.144px;
+  transform: rotate(-9.36deg);
+}
+
+.ondaBajaInner img {
+  position: absolute;
+  top: 3.73%;
+  left: 0;
+  width: 100%;
+  max-width: none;
+  height: 96.27%;
+}
+
+/* Foto del estudiante: 974 × 816 en (549, 119), espejada en horizontal. */
+.foto {
+  position: absolute;
+  top: 119px;
+  left: 549px;
+  overflow: hidden;
+  width: 974px;
+  height: 816px;
+  transform: scaleX(-1);
+}
+
+.foto img {
+  position: absolute;
+  top: -26.36%;
+  left: -77.1%;
+  width: 177.1%;
+  max-width: none;
+  height: 126.37%;
+}
+
+/* Onda delante de la foto: caja de 822.9 × 824.5 en (778.5, 165); dentro, 587.45 × 594 girada -35.38°. */
+.ondaAlta {
+  position: absolute;
+  top: 165px;
+  left: 778.5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 822.904px;
+  height: 824.46px;
+}
+
+.ondaAltaInner {
+  position: relative;
+  flex: none;
+  overflow: hidden;
+  width: 587.45px;
+  height: 594.033px;
+  transform: rotate(-35.38deg);
+}
+
+.ondaAltaInner img {
+  position: absolute;
+  top: 8.09%;
+  left: -163.3%;
+  width: 263.3%;
+  max-width: none;
+  height: 91.91%;
+}
+
+/* Tarjetas: cada una tiene una esquina recta, la que apunta al estudiante. */
+.cardCurricular,
+.cardIa,
+.cardEvaluacion {
+  position: absolute;
+}
+
+.cardCurricular {
+  top: 390px;
+  left: 616px;
+  width: 369px;
+  border-bottom-right-radius: 0;
+}
+
+.cardIa {
+  top: 673px;
+  left: 493px;
+  width: 399px;
+  border-top-right-radius: 0;
+}
+
+.cardEvaluacion {
+  top: 652px;
+  left: 1036px;
+  width: 340px;
+  border-top-left-radius: 0;
+}
+
+/* ---------- Responsive ---------- */
+
+/* Pantallas medianas: el texto arriba y la escena debajo, recortada a la zona del estudiante
+   (x 480–1439, y 119–889) y escalada. */
+@media (max-width: 1100px) {
+  .stage {
+    height: auto;
+    padding: 150px 40px 0;
+  }
+
+  .decor {
+    display: none;
+  }
+
+  .copy {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: auto;
+    max-width: 600px;
+    transform: none;
+  }
+
+  /* Sin esto el bloque toma el ancho intrínseco del título (523px) y se sale en mobile. */
+  .text {
+    width: 100%;
+  }
+
+  .visual {
+    position: relative;
+    inset: auto;
+    overflow: hidden;
+    width: 959px;
+    height: 770px;
+    margin: 24px auto 0;
+    zoom: 0.8;
+  }
+
+  .scene {
+    top: -119px;
+    left: -480px;
+  }
+}
+
+@media (max-width: 800px) {
+  .visual {
+    zoom: 0.62;
+  }
+}
+
+@media (max-width: 600px) {
+  .stage {
+    padding: 130px 16px 0;
+  }
+
+  .title {
+    font-size: 38px;
+    line-height: 42px;
+  }
+
+  .lead {
+    font-size: 16px;
+  }
+
+  .copy {
+    gap: 28px;
+  }
+
+  .visual {
+    margin-left: -16px;
+    zoom: 0.45;
+  }
+}
+
+@media (max-width: 430px) {
+  .visual {
+    zoom: 0.4;
+  }
+}

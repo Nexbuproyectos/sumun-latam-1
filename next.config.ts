@@ -17,6 +17,13 @@ const nextConfig: NextConfig = {
     // Las imágenes optimizadas se guardan 31 días en el navegador y en el servidor.
     minimumCacheTTL: 2678400,
   },
+  // Los pilares cambiaron de nombre: las URLs viejas siguen funcionando.
+  async redirects() {
+    return [
+      { source: "/high-tech", destination: "/menos-pantallas-mas-tecnologia", permanent: true },
+      { source: "/cultura-de-alto-desempeno", destination: "/cultura-de-la-evolucion", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

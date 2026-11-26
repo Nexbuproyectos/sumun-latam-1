@@ -14,7 +14,7 @@ export function AsiSeVeHtSection() {
   return (
     <section className={styles.section} aria-labelledby="ht-asi-title">
       <h2 id="ht-asi-title" className={styles.title}>
-        Así se ve High Tech de Sumun
+        Así se ve el ecosistema digital Sumun
       </h2>
       <ul className={styles.fotos}>
         {fotos.map((foto) => (

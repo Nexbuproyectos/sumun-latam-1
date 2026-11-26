@@ -3,51 +3,9 @@
 import Image from "next/image";
 import { useRef, useState } from "react";
 
+import { noticias } from "@/components/shared/noticias";
+
 import styles from "./novedades.module.css";
-
-type Noticia = {
-  id: string;
-  title: string;
-  text: string;
-  href: string;
-  image: { src: string; width: number; height: number; className?: string };
-};
-
-const noticias: Noticia[] = [
-  {
-    id: "data-center",
-    title: "SUMUN Data Center",
-    text: "La toma de decisiones pedagógicas nunca había estado tan bien informada.",
-    href: "#",
-    image: { src: "/images/identidad/novedades/data-center.jpg", width: 766, height: 700 },
-  },
-  {
-    id: "home",
-    title: "SUMUN Home",
-    text: "Un espacio donde estudiantes, docentes y familias pueden conectarse con claridad y propósito.",
-    href: "#",
-    image: { src: "/images/identidad/novedades/home.jpg", width: 766, height: 700 },
-  },
-  {
-    id: "office",
-    title: "Sumun Office",
-    text: "Lanzamiento de Sumun en Colombia en Mesa Nacional",
-    href: "#",
-    image: { src: "/images/identidad/novedades/office.jpg", width: 766, height: 700 },
-  },
-  {
-    id: "office-lanzamiento",
-    title: "Sumun Office",
-    text: "Lanzamiento de Sumun en Colombia en Mesa Nacional",
-    href: "#",
-    image: {
-      src: "/images/identidad/novedades/aula.jpg",
-      width: 626,
-      height: 417,
-      className: styles.aula,
-    },
-  },
-];
 
 const COUNT = noticias.length;
 const VISIBLE = 3;
@@ -179,7 +137,6 @@ export function NovedadesSection() {
                 >
                   <div className={styles.media}>
                     <Image
-                      className={noticia.image.className}
                       src={noticia.image.src}
                       width={noticia.image.width}
                       height={noticia.image.height}
@@ -187,9 +144,6 @@ export function NovedadesSection() {
                       alt=""
                       draggable={false}
                     />
-                    {noticia.image.className ? (
-                      <span className={styles.veil} aria-hidden="true" />
-                    ) : null}
                   </div>
                   <div className={styles.body}>
                     <h3 className={styles.cardTitle}>{noticia.title}</h3>

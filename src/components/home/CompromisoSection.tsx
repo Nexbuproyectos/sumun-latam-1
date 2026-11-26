@@ -10,7 +10,7 @@ type Props = {
   alto?: boolean;
 };
 
-export function CompromisoSection({ buttonLabel = "Conoce la marca", buttonHref = "#", className, alto = false }: Props) {
+export function CompromisoSection({ buttonLabel = "Conoce la marca", buttonHref = "/impacto-social", className, alto = false }: Props) {
   return (
     <section id="compromiso" className={[styles.section, alto ? styles.alto : "", className ?? ""].filter(Boolean).join(" ")} aria-labelledby="compromiso-title">
       <div className={styles.stage}>

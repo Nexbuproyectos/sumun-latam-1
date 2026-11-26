@@ -67,16 +67,18 @@ export function EstudiantesSection() {
     <section className={styles.section} aria-labelledby="estudiantes-title">
       <div className={styles.stage}>
         <div className={styles.intro}>
+          {/* Título: el nombre de la campaña maestra permanente; el título anterior pasa a subtítulo. */}
           <h2 id="estudiantes-title" className={styles.title}>
-            Estudiantes que progresan, mejoran y se nivelan
+            Somos esa diferencia
           </h2>
+          <p className={styles.subtitle}>Estudiantes que progresan, mejoran y se nivelan</p>
           <p className={styles.lead}>
             Visualizamos una educación que potencia los aprendizajes y mejora
             los resultados, a partir de integración de la inteligencia
             artificial y los datos en el núcleo de su misión, permitiendo
             experiencias de aprendizaje adaptadas, relevantes y significativas.
           </p>
-          <a href="#" className={styles.button}>
+          <a href="/identidad" className={styles.button}>
             Conoce nuestro propósito
           </a>
         </div>

@@ -16,25 +16,25 @@ type Pilar = {
 
 const pilares: Pilar[] = [
   {
-    id: "habitos",
-    eyebrow: "Cultura",
-    title: "Hábitos",
-    text: "Reconocemos los hábitos positivos como parte de un todo, donde el estudiante los asume como una cultura propia y no como una respuesta a un impulso autoritario. Hábitos que llevan a resultados.",
-    lineHeight: 267,
-  },
-  {
-    id: "data",
-    eyebrow: "High tech",
-    title: "Data",
-    text: "Hackemos las formas de relacionarnos con la tecnología. Nuestros directores y docentes tienen acceso a algo más que simples datos del desempeño de los estudiantes: tienen como aliado a un sistema de seguimiento de intereses y habilidades que usa la tecnología desde un lado más humano.",
-    lineHeight: 267,
-  },
-  {
     id: "resultados",
     eyebrow: "Inteligencia curricular",
     title: "Resultados",
     text: "No es solo cuestión de un aprendizaje por competencias, apostamos por empoderar al estudiante a través de la metacognición, autoconciencia y autonomía para un aprendizaje más profundo y responsable.",
     lineHeight: 285,
+  },
+  {
+    id: "data",
+    eyebrow: "Menos pantallas, más tecnología",
+    title: "Data",
+    text: "Hackemos las formas de relacionarnos con la tecnología. Nuestros directores y docentes tienen acceso a algo más que simples datos del desempeño de los estudiantes: tienen como aliado a un sistema de seguimiento de intereses y habilidades que usa la tecnología desde un lado más humano.",
+    lineHeight: 267,
+  },
+  {
+    id: "habitos",
+    eyebrow: "Cultura de la evolución",
+    title: "Hábitos",
+    text: "Reconocemos los hábitos positivos como parte de un todo, donde el estudiante los asume como una cultura propia y no como una respuesta a un impulso autoritario. Hábitos que llevan a resultados.",
+    lineHeight: 267,
   },
 ];
 

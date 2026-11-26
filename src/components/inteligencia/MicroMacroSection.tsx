@@ -162,9 +162,20 @@ export function MicroMacroSection() {
             </p>
           </article>
 
-          {/* "Map actor": en Figma es un bloque visual sin contenido (placeholder de video/mapa). */}
-          <div className={styles.mapa} aria-hidden="true">
-            <Image src={`${I}/video-placeholder.jpg`} width={1176} height={418} sizes="(min-width: 1200px) 1177px, 100vw" alt="" />
+          {/* Video de micro y macrohabilidades del sitio actual (en Figma el bloque estaba vacío). */}
+          <div className={styles.mapa}>
+            <video
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              poster={`${I}/video-placeholder.jpg`}
+              aria-label="Animación: cómo se combinan micro y macrohabilidades en Sumun"
+            >
+              <source src="/videos/micro-macro-movil.mp4" type="video/mp4" media="(max-width: 700px)" />
+              <source src="/videos/micro-macro.mp4" type="video/mp4" />
+            </video>
           </div>
         </div>
       </div>

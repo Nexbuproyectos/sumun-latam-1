@@ -1,7 +1,9 @@
 import Image from "next/image";
 
+import { VideoConPortada } from "@/components/shared/VideoConPortada";
+
 import styles from "./diagVideo.module.css";
-import { ESTUDIO_URL } from "./links";
+import { COBO_VIDEO_URL, ESTUDIO_URL } from "./links";
 
 function Ola({ className }: { className: string }) {
   return (
@@ -11,7 +13,7 @@ function Ola({ className }: { className: string }) {
   );
 }
 
-// Cristóbal Cobo sobre fondo oscuro (1100:8037). Aún no hay video real: se muestra la portada.
+// Cristóbal Cobo sobre fondo oscuro (1100:8037). Al tocar la portada se reproduce el video.
 export function DiagVideoSection() {
   return (
     <section className={styles.section} aria-labelledby="diag-criterio-title">
@@ -43,13 +45,13 @@ export function DiagVideoSection() {
             fundamental para orientar decisiones informadas sobre cuándo utilizar IA, cuándo no
             hacerlo y bajo qué criterios pedagógicos incorporarla.
           </p>
-          <a href={ESTUDIO_URL} className={styles.descarga}>
+          <a href={ESTUDIO_URL} target="_blank" rel="noopener noreferrer" className={styles.descarga}>
             <img loading="lazy" decoding="async" src="/images/diagnostico/archivo-blanco.svg" alt="" width={20} height={20} />
             Descargar estudio completo →
           </a>
         </div>
 
-        <div className={styles.video}>
+        <VideoConPortada src={COBO_VIDEO_URL} className={styles.video} label="Cristóbal Cobo: la IA en educación funciona solo cuando se implementa con criterio">
           <Image
             src="/images/masterclass/video-cobo.jpg"
             width={2275}
@@ -65,7 +67,7 @@ export function DiagVideoSection() {
             width={89.677}
             height={88}
           />
-        </div>
+        </VideoConPortada>
       </div>
     </section>
   );

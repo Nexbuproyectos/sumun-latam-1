@@ -9,7 +9,7 @@
 
 .title {
   position: absolute;
-  top: 74px;
+  top: 48px;
   left: calc(50% + 7px);
   z-index: 1;
   width: 720px;
@@ -83,10 +83,11 @@
 
 /* Vidrio central (dispersion glass): 257 × 253 en (555, 362). */
 .vidrio {
-  top: 362px;
-  left: 555px;
-  width: 257px;
-  height: 253px;
+  top: 371px;
+  left: 531px;
+  width: 288px;
+  height: 255px;
+  transform: scaleX(-1);
 }
 
 .vidrio img {
@@ -154,8 +155,10 @@
 
 .moduloTexto {
   display: flex;
+  flex: 1 1 0;
   flex-direction: column;
   gap: 12px;
+  min-width: 0;
   color: #003d4c;
 }
 
@@ -172,16 +175,12 @@
   line-height: 26px;
 }
 
+/* Cada módulo tiene su ancho (del Figma): el texto ocupa el espacio que deja el ícono. */
 .moduloText {
-  width: 270px;
   font-family: var(--font-manrope), sans-serif;
   font-size: 16px;
   font-weight: 500;
   line-height: 20px;
-}
-
-.moduloDerecha .moduloText {
-  width: 282px;
 }
 
 @media (max-width: 1400px) {

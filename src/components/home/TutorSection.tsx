@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef } from "react";
 
 import styles from "./tutor.module.css";
+import { TUTOR_IA_DEMO_URL } from "@/components/tutor-ia/links";
 
 export function TutorSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -46,8 +47,8 @@ export function TutorSection() {
           </h2>
           <p className={styles.lead}>
             Nuestro Tutor IA ofrece un acompañamiento personalizado 24/7,
-            transformando la educación con inteligencia artificial que va más
-            allá de respuestas simples. Fomenta el pensamiento crítico, la
+            evolucionando la educación con inteligencia artificial pedagógica
+            que va más allá de respuestas simples. Fomenta el pensamiento crítico, la
             reflexión profunda y el autoaprendizaje, fortaleciendo el potencial
             de los estudiantes.
           </p>
@@ -64,7 +65,7 @@ export function TutorSection() {
             />
           </div>
           <span className={styles.veil} aria-hidden="true" />
-          <a href="#" className={styles.demo}>
+          <a href={TUTOR_IA_DEMO_URL} target="_blank" rel="noopener noreferrer" className={styles.demo}>
             Ver demo IA
             <img loading="lazy" decoding="async"
               src="/images/tutor/ia-blanco.svg"

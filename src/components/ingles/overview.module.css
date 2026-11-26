@@ -1,0 +1,255 @@
+/* "Ecosystem overview" (2096:6706): empieza 105px debajo del hero, con padding 112 × 121.
+   El alto total (939) deja el bloque oscuro en y 1828, como en Figma. */
+.section {
+  position: relative;
+  z-index: 2;
+  padding: 217px 0 101px;
+}
+
+.inner {
+  display: flex;
+  gap: 27px;
+  align-items: flex-start;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 121px;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: 51px;
+  width: 667px;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 65px;
+  color: #004656;
+}
+
+.title {
+  width: 610px;
+  max-width: 100%;
+  font-family: var(--font-figtree), sans-serif;
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 49px;
+  text-box: trim-both cap alphabetic;
+}
+
+.body {
+  width: 578px;
+  max-width: 100%;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 26px;
+}
+
+.resultados {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 34px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.resultado {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 183.6px;
+}
+
+.num {
+  font-family: var(--font-figtree), sans-serif;
+  font-size: 46px;
+  font-weight: 700;
+  line-height: normal;
+}
+
+.resultadoTitle {
+  font-family: var(--font-figtree), sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #004656;
+}
+
+.resultadoText {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #6e868c;
+}
+
+/* ---------- Tarjeta con foto (2096:6726): 498 × 621 ---------- */
+
+.card {
+  position: relative;
+  flex: none;
+  overflow: hidden;
+  width: 498px;
+  height: 621px;
+  background: #d8d8d8;
+  border-radius: 51.142px;
+}
+
+.foto {
+  position: absolute;
+  top: -84.38px;
+  left: -185.81px;
+  overflow: hidden;
+  width: 733.029px;
+  height: 900.944px;
+  background: #d9d9d9;
+  transform: scaleX(-1);
+}
+
+.foto img {
+  position: absolute;
+  top: -17.46%;
+  left: -5.13%;
+  width: 85.33%;
+  max-width: none;
+  height: 103.98%;
+}
+
+.velo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 500px;
+  height: 621px;
+  backdrop-filter: blur(1.705px);
+}
+
+.iconoGrande {
+  position: absolute;
+  top: -24px;
+  left: 367px;
+  width: 178.995px;
+  height: 178.995px;
+  border: 2.557px solid #fff;
+  border-radius: 50%;
+  box-shadow: 30.685px 30.685px 99.726px 0 rgba(158, 158, 158, 0.22);
+}
+
+.iconoGrande img {
+  position: absolute;
+  top: calc(50% - 0.71px - 45.987px + 12.45px);
+  left: calc(50% - 0.71px - 45.987px + 16.29px);
+  width: 70.9px;
+  height: 74.74px;
+}
+
+.iconoChico {
+  position: absolute;
+  top: 175px;
+  left: 154px;
+  width: 65.266px;
+  height: 65.266px;
+  background-image: linear-gradient(
+    196.6deg,
+    rgba(255, 235, 225, 0.026) 2.63%,
+    rgba(239, 221, 212, 0.026) 42.97%,
+    rgba(169, 209, 223, 0.067) 79.57%,
+    rgba(87, 196, 236, 0.114) 79.59%,
+    rgba(255, 255, 255, 0.2) 95.59%
+  );
+  border: 0.932px solid #fff;
+  border-radius: 50%;
+  box-shadow:
+    11.189px 11.189px 36.363px 0 rgba(158, 158, 158, 0.22),
+    inset 4.662px 9.324px 9.324px 0 rgba(233, 233, 233, 0.25);
+}
+
+.iconoChico img {
+  position: absolute;
+  top: calc(50% - 0.26px - 16.768px + 3.14px);
+  left: calc(50% - 0.26px - 16.768px + 1.74px);
+  width: 30.05px;
+  height: 27.25px;
+}
+
+.pilar {
+  position: absolute;
+  top: 426px;
+  left: 22px;
+  width: 449px;
+  background: rgba(255, 255, 255, 0.52);
+}
+
+.puntos {
+  position: absolute;
+  top: 578px;
+  left: 216px;
+  width: 65px;
+  height: 13px;
+}
+
+.sombra {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow:
+    inset 4.262px 8.524px 8.524px 0 rgba(233, 233, 233, 0.25),
+    inset -5.114px -6.819px 8.524px 0 rgba(248, 248, 248, 0.25);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1100px) {
+  .section {
+    padding: 80px 0;
+  }
+
+  .inner {
+    flex-direction: column;
+    gap: 56px;
+    align-items: center;
+    padding: 0 40px;
+  }
+
+  .copy {
+    width: 100%;
+    max-width: 667px;
+  }
+}
+
+@media (max-width: 600px) {
+  .section {
+    padding: 64px 0;
+  }
+
+  .inner {
+    padding: 0 16px;
+  }
+
+  .text {
+    gap: 32px;
+  }
+
+  .title {
+    font-size: 34px;
+    line-height: 38px;
+  }
+
+  .body {
+    font-size: 17px;
+    line-height: 24px;
+  }
+
+  .resultados {
+    gap: 24px;
+  }
+
+  .resultado {
+    width: 100%;
+  }
+
+  .card {
+    zoom: 0.72;
+  }
+}

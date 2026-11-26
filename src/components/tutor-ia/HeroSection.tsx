@@ -1,6 +1,7 @@
 import Image from "next/image";
 
 import styles from "./hero.module.css";
+import { TUTOR_IA_DEMO_URL } from "./links";
 
 export function HeroSection() {
   return (
@@ -30,7 +31,7 @@ export function HeroSection() {
           </p>
         </div>
 
-        <a href="#" className={`btn ${styles.cta}`}>
+        <a href={TUTOR_IA_DEMO_URL} target="_blank" rel="noopener noreferrer" className={`btn ${styles.cta}`}>
           Comenzar ahora
           <img loading="lazy" decoding="async" src="/images/tutor-ia/ia.svg" alt="" width={22.16} height={22.16} />
         </a>

@@ -5,6 +5,7 @@ import { useRef } from "react";
 
 import styles from "./impulsando.module.css";
 import { useAlLlegar } from "./useAlLlegar";
+import { TUTOR_IA_DEMO_URL } from "./links";
 
 export function ImpulsandoSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -29,8 +30,8 @@ export function ImpulsandoSection() {
           </h2>
           <p className={styles.lead}>
             Nuestro Tutor IA ofrece un acompañamiento personalizado 24/7,
-            transformando la educación con inteligencia artificial que va más
-            allá de respuestas simples. Fomenta el pensamiento crítico, la
+            evolucionando la educación con inteligencia artificial pedagógica
+            que va más allá de respuestas simples. Fomenta el pensamiento crítico, la
             reflexión profunda y el autoaprendizaje, fortaleciendo el potencial
             de los estudiantes.
           </p>
@@ -47,7 +48,7 @@ export function ImpulsandoSection() {
             />
           </div>
           <span className={styles.veil} aria-hidden="true" />
-          <a href="#" className={styles.demo}>
+          <a href={TUTOR_IA_DEMO_URL} target="_blank" rel="noopener noreferrer" className={styles.demo}>
             Ver demo IA
             <img loading="lazy" decoding="async" src="/images/tutor-ia/ia-blanco.svg" alt="" width={15} height={15} />
           </a>

@@ -44,6 +44,9 @@ export function NavigationProgress() {
 
       window.clearTimeout(hideTimer.current);
       window.clearTimeout(safetyTimer.current);
+      // Respuesta inmediata: la página actual empieza a irse mientras llega la nueva (ver globals.css).
+      // Se marca solo el contenedor de esta página; la nueva es otro elemento y entra sin la marca.
+      document.querySelector("[data-page]")?.setAttribute("data-saliendo", "");
       setDone(false);
       setActive(true);
       // Por si la navegación falla o es tan cacheada que no dispara cambio.
@@ -71,6 +74,8 @@ export function NavigationProgress() {
   useEffect(() => {
     if (!done) return;
     window.clearTimeout(safetyTimer.current);
+    // Si la navegación no ocurrió (error o tiempo de espera), la página vuelve a su lugar.
+    document.querySelectorAll("[data-saliendo]").forEach((el) => el.removeAttribute("data-saliendo"));
     hideTimer.current = window.setTimeout(() => {
       setActive(false);
       setDone(false);

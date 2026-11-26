@@ -9,15 +9,39 @@ const items = [
   {
     title: "Aprendizaje impulsado por preguntas",
     paragraphs: [
-      "Técnica pedagógica que fomenta el aprendizaje activo y el pensamiento crítico mediante el uso de preguntas guiadas y reflexivas, en lugar de proporcionar respuestas directas",
+      "Técnica pedagógica que fomenta el aprendizaje activo y el pensamiento crítico mediante el uso de preguntas guiadas y reflexivas, en lugar de proporcionar respuestas directas.",
       "Se enfoca en descomponer temas complejos en pasos accesibles y comprensibles. Se adapta a los distintos niveles de desarrollo, estilos de aprendizaje y ritmos individuales.",
     ],
   },
-  // Pendiente: el texto de estos ítems no está en el diseño.
-  { title: "Uso exclusivo pedagógico: la verdadera IA educativa", paragraphs: [] },
-  { title: "Seguridad y trazabilidad: Confianza y control", paragraphs: [] },
-  { title: "Disponible en todas las áreas: Apoyo integral", paragraphs: [] },
-  { title: "Personalización y adaptación a necesidades especiales", paragraphs: [] },
+  // Textos de sumunlatam.com/demo-ia.
+  {
+    title: "Uso exclusivo pedagógico: la verdadera IA educativa",
+    paragraphs: [
+      "Tutor IA con filtro académico y capa editorial diseñados para entregar respuestas y contenido rigurosamente educativos, que asegura precisión conceptual y alineación curricular.",
+      "Garantizamos que el Tutor IA sea una herramienta confiable y segura, enfocada en la calidad educativa. Se prioriza la profundidad del aprendizaje, el pensamiento crítico y la comprensión significativa.",
+    ],
+  },
+  {
+    title: "Seguridad y trazabilidad: Confianza y control",
+    paragraphs: [
+      "Los maestros pueden revisar la analítica agrupada y particular sobre las interacciones de la IA con los estudiantes. Además, las familias pueden revisar las conversaciones y métricas de su niño.",
+      "La herramienta protege la integridad del proceso educativo, evitando desinformación o usos inapropiados.",
+    ],
+  },
+  {
+    title: "Disponible en todas las áreas: Apoyo integral",
+    paragraphs: [
+      "Los estudiantes acceden a apoyo en Matemáticas, Lengua, Ciencias Naturales y Sociales.",
+      "Ejercicios y evaluaciones adaptados a la mejor forma de aprender por área.",
+    ],
+  },
+  {
+    title: "Personalización y adaptación a necesidades especiales",
+    paragraphs: [
+      "Cada conversación se personaliza a las necesidades de los estudiantes, pudiendo adaptar a niños con ADHD, Autismo y otras neurodiversidades.",
+      "Brinda herramientas a padres y maestros cuando necesitan apoyar a los estudiantes.",
+    ],
+  },
 ];
 
 export function PreguntasSection() {

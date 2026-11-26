@@ -1,0 +1,242 @@
+/* "Implementation journey" (2096:6657): fondo blanco, padding 112 × 125, tapa el final del bloque
+   anterior. Abajo deja 124px más de blanco antes de la invitación final (y 4431 en Figma). */
+.section {
+  position: relative;
+  background: #fff;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: 93px;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 112px 125px 236px;
+}
+
+.heading {
+  display: flex;
+  gap: 98px;
+  align-items: flex-end;
+}
+
+.title {
+  flex: none;
+  width: 650px;
+  font-family: var(--font-figtree), sans-serif;
+  font-size: 48px;
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -1.6px;
+  color: #004656;
+  text-wrap: balance;
+}
+
+.lead {
+  flex: 1 0 0;
+  min-width: 0;
+  font-size: 18px;
+  line-height: 1.6;
+  color: #41616a;
+}
+
+.timeline {
+  position: relative;
+  height: 278px;
+}
+
+.etapas {
+  display: flex;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.track {
+  position: absolute;
+  top: 49px;
+  left: 54px;
+  width: calc(100% - 54px);
+  height: 2px;
+  background: #d7e4e7;
+}
+
+.etapa {
+  position: relative;
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.ultima {
+  flex: none;
+  width: 235px;
+}
+
+.markerRow {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.marker {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 100px;
+  height: 100px;
+  background: #eaf4f5;
+  border: 1px solid #c9e3e8;
+  border-radius: 50%;
+}
+
+.ultima .marker {
+  background: #f15a2e;
+  border-color: #f15a2e;
+}
+
+.marker img {
+  display: block;
+  width: 28px;
+  height: 28px;
+}
+
+.connector {
+  flex: 1 0 0;
+  height: 2px;
+  background: #d7e4e7;
+}
+
+.activo {
+  background: #7ed5e6;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 250px;
+  color: #004656;
+}
+
+.num {
+  font-size: 23.571px;
+  font-weight: 800;
+  letter-spacing: 2.357px;
+  color: #f15a2e;
+}
+
+.etapaTitle {
+  font-family: var(--font-figtree), sans-serif;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 30px;
+  text-box: trim-both cap alphabetic;
+}
+
+.etapaText {
+  width: 207px;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 26px;
+  text-box: trim-both cap alphabetic;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1100px) {
+  .inner {
+    gap: 56px;
+    padding: 96px 40px;
+  }
+
+  .heading {
+    flex-direction: column;
+    gap: 24px;
+    align-items: flex-start;
+  }
+
+  .title {
+    width: auto;
+    max-width: 650px;
+  }
+
+  /* La línea de tiempo pasa a ser vertical. */
+  .timeline {
+    height: auto;
+  }
+
+  .etapas {
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .track {
+    top: 50px;
+    left: 49px;
+    width: 2px;
+    height: calc(100% - 100px);
+  }
+
+  .etapa,
+  .ultima {
+    flex: none;
+    flex-direction: row;
+    gap: 24px;
+    align-items: center;
+    width: auto;
+  }
+
+  .connector {
+    display: none;
+  }
+
+  .content {
+    width: auto;
+    gap: 12px;
+  }
+
+  .etapaText {
+    width: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .inner {
+    padding: 72px 16px;
+  }
+
+  .title {
+    font-size: 34px;
+    letter-spacing: -1px;
+  }
+
+  .lead {
+    font-size: 16px;
+  }
+
+  .marker {
+    width: 72px;
+    height: 72px;
+  }
+
+  .track {
+    top: 36px;
+    left: 35px;
+    height: calc(100% - 72px);
+  }
+
+  .etapaTitle {
+    font-size: 24px;
+    line-height: 24px;
+  }
+
+  .etapaText {
+    font-size: 17px;
+    line-height: 22px;
+  }
+}

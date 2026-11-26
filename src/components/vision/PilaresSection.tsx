@@ -16,40 +16,38 @@ type Pilar = {
   mockup: "high-tech" | "curricular" | null;
 };
 
+// Orden y textos según los comentarios del cliente en Figma (Sumun – ext, octubre 2026):
+// 1) Inteligencia curricular, 2) Menos pantallas, más tecnología, 3) Cultura de la evolución.
 const pilares: Pilar[] = [
-  {
-    id: "high-tech",
-    label: "High Tech",
-    title: "Hackeamos el proceso de enseñanza",
-    subtitle:
-      "Aprendizaje inyectando en su núcleo la tecnología de los datos y la IA.",
-    text: "Sumun convierte la IA y la data en las dos turbinas que impulsan el cambio educativo. Las integra como herramientas al servicio del aprendizaje activo, el pensamiento crítico y la resolución de problemas. Desde la planificación docente hasta el desarrollo de habilidades críticas, se trata de una tecnología menos visible, más silenciosa, pero absolutamente esencial para impulsar impactos reales en los resultados educativos.",
-    link: { label: "Conocer más sobre High Tech", href: "/high-tech" },
-    mockup: "high-tech",
-  },
-  {
-    // Sin diseño en Figma todavía: texto provisorio tomado del pilar "Cultura" del home.
-    id: "cultura",
-    label: "Cultura de alto desempeño",
-    title: "Hackeamos los hábitos para construir cultura",
-    text: "Reconocemos los hábitos positivos como parte de un todo, donde el estudiante los asume como una cultura propia y no como una respuesta a un impulso autoritario. Hábitos que llevan a resultados.",
-    link: { label: "Conocer más sobre Cultura", href: "/cultura-de-alto-desempeno" },
-    mockup: null,
-  },
   {
     id: "curricular",
     label: "Inteligencia curricular",
-    title:
-      "Hackeamos el currículo tradicional para ir más allá del proceso educativo.",
-    text: "En Sumun abordamos el currículo como un sistema vivo, guiado por datos y orientado a resultados reales. Nuestro enfoque combina tecnología educativa con métodos pedagógicos eficaces para desarrollar habilidades medibles, desde lo micro hasta lo macro. Con evaluación continua y entornos seguros, ayudamos a que cada estudiante avance con claridad, esfuerzo y dirección.",
-    // Así está en Figma (dice "High Tech" también en esta pestaña).
-    link: { label: "Conocer más sobre High Tech", href: "#" },
+    title: "Una arquitectura del aprendizaje donde nada es aleatorio.",
+    text: "En Sumun abordamos el currículo como un sistema vivo, guiado por datos y orientado a resultados reales. Diseñamos trayectorias de aprendizaje basadas en microhabilidades que permiten comprender dónde está cada estudiante, cuál es su siguiente paso y cómo acompañar su evolución con evidencias. Con evaluación continua y entornos seguros, ayudamos a que cada estudiante avance con claridad, esfuerzo y dirección.",
+    link: { label: "Conocer más sobre Inteligencia curricular", href: "/inteligencia-curricular" },
     mockup: "curricular",
+  },
+  {
+    id: "high-tech",
+    label: "Menos pantallas, más tecnología",
+    title: "Convertimos los datos del aprendizaje en decisiones que generan mejores resultados.",
+    text: "Utilizamos datos e inteligencia artificial para identificar avances, anticipar desafíos y acompañar mejores decisiones pedagógicas. Una tecnología al servicio del aprendizaje activo, el pensamiento crítico y la resolución de problemas, que trabaja para generar impactos reales en los logros de cada estudiante, sin aumentar el tiempo frente a las pantallas.",
+    link: { label: "Conocer más sobre Menos pantallas, más tecnología", href: "/menos-pantallas-mas-tecnologia" },
+    mockup: "high-tech",
+  },
+  {
+    // En Figma este pilar no tiene diseño propio (sin mockup).
+    id: "cultura",
+    label: "Cultura de la evolución",
+    title: "Convertimos cada experiencia de aprendizaje en una oportunidad para avanzar.",
+    text: "Nuestro enfoque se apoya en cuatro pilares que movilizan a toda la comunidad educativa: el esfuerzo como hábito, el impulso colectivo como motor, el balance emocional como base y la inspiración como horizonte. Así se generan entornos donde el aprendizaje cobra sentido y el crecimiento se vuelve una experiencia común.",
+    link: { label: "Conocer más sobre Cultura de la evolución", href: "/cultura-de-la-evolucion" },
+    mockup: null,
   },
 ];
 
-// En el diseño de la página la pestaña activa es "Inteligencia curricular".
-const DEFAULT_ACTIVE = 2;
+// La pestaña activa al cargar es "Inteligencia curricular", como en el diseño.
+const DEFAULT_ACTIVE = 0;
 
 export function PilaresSection() {
   const [active, setActive] = useState(DEFAULT_ACTIVE);

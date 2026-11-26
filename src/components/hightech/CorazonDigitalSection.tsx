@@ -16,15 +16,16 @@ type Modulo = {
   align: "left" | "right";
 };
 
-// Posiciones del frame de Figma (contenedor de 1366 × 992).
+// Posiciones y textos del Figma "Sumun – ext" (2096:5706), contenedor de 1366 × 992.
 const modulos: Modulo[] = [
-  { name: "Sumun Track", text: "Donde se realizan las evaluaciones propuestas en la ruta evaluativa", icon: "i-track.svg", iconSize: 32, x: 827, y: 98, align: "left" },
-  { name: "Sumun Campus", text: "Donde todos los docentes tienen acceso a todos los contenidos digitales de estudio", icon: "i-campus.svg", iconSize: 40, x: 127, y: 134, width: 383, align: "right" },
-  { name: "Sumun Garden", text: "Donde se aprende a gestionar las emociones", icon: "i-garden.svg", iconSize: 32, x: 963, y: 377, align: "left" },
+  { name: "Sumun Track", text: "Plataforma para gestionar y analizar evaluaciones y adaptaciones curriculares inclusivas estandarizadas como diagnósticas o ensayos tipo Simce.", icon: "i-track.svg", iconSize: 32, x: 693, y: 76, width: 510, align: "left" },
+  { name: "Sumun Campus", text: "Plataforma que amplía el trabajo ya visto en el texto impreso, garantizando coherencia, continuidad y claridad entre lo impreso, lo digital y la IA.", icon: "i-campus.svg", iconSize: 40, x: 101, y: 128, width: 441, align: "right" },
+  { name: "Sumun Garden", text: "Pone el desarrollo socioemocional y la convivencia escolar en el centro de la formación integral.", icon: "i-garden.svg", iconSize: 32, x: 866, y: 259, width: 383, align: "left" },
+  { name: "Tutor IA", text: "Chat que usa el método socrático para ayudar a identificar brechas y acompañar el aprendizaje. Apoya en la planificación y creación de ejercicios y comunicados.", icon: "i-tutor.svg", iconSize: 32, x: 866, y: 440, width: 422, align: "left" },
   { name: "Sumun Office", text: "Guarda todas las herramientas/​aplicaciones para ayudar a ser más productivo y eficiente los maestros", icon: "i-office.svg", iconSize: 40, x: 28, y: 367, width: 383, align: "right" },
-  { name: "Sumun Datacenter", text: "Donde estudiantes y docentes tienen acceso a analítica de aprendizaje", icon: "i-datacenter.svg", iconSize: 36, x: 74, y: 651, align: "right" },
-  { name: "Sumun Home", text: "Donde las familias tienen visibilidad del progreso curricular y recursos de apoyo", icon: "i-home.svg", iconSize: 36, x: 914, y: 641, align: "left" },
-  { name: "Sumun Lobby", text: "Desde donde se accede al ecosistema digital de Sumun", icon: "i-lobby.svg", iconSize: 36, x: 491, y: 844, align: "left" },
+  { name: "Sumun Datacenter", text: "Panel de datos de SUMUN, el espacio donde microtests y evaluaciones se encuentran para contar la trayectoria escolar de cada estudiante.", icon: "i-datacenter.svg", iconSize: 36, x: 77, y: 583, width: 490, align: "right" },
+  { name: "Sumun Home", text: "Donde las familias tienen visibilidad del progreso curricular y recursos de apoyo", icon: "i-home.svg", iconSize: 36, x: 793, y: 639, width: 452, align: "left" },
+  { name: "Sumun Lobby", text: "Funciona como un hub que centraliza y dirige a los usuarios hacia Campus, Track, Data Center y Garden, además de integrar agenda, mensajes y notificaciones.", icon: "i-lobby.svg", iconSize: 36, x: 389, y: 830, width: 586, align: "left" },
 ];
 
 // Anillos concéntricos: tamaño y centro dentro del contenedor.
@@ -51,7 +52,7 @@ export function CorazonDigitalSection() {
   return (
     <section className={styles.section} aria-labelledby="corazon-title">
       <h2 id="corazon-title" className={styles.title}>
-        Corazón digital Sumun
+        Con un ecosistema con piel de papel y corazón digital
       </h2>
 
       <div className={styles.stage}>
@@ -79,7 +80,8 @@ export function CorazonDigitalSection() {
           ))}
 
           <div className={styles.vidrio} data-parallax="slow">
-            <Image src={`${H}/corazon-digital.jpg`} width={514} height={506} sizes="257px" alt="" />
+            {/* Corazón de vidrio (corazon_1), espejado como en Figma. */}
+            <Image src={`${H}/corazon.webp`} width={658} height={582} sizes="288px" alt="" />
           </div>
         </div>
 

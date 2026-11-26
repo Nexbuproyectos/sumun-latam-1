@@ -1,4 +1,5 @@
 import styles from "./pasos.module.css";
+import { DIAGNOSTICO_URL } from "@/components/diagnostico/links";
 
 const pasos = [
   {
@@ -31,7 +32,7 @@ type Props = {
 };
 
 // "¿Cómo funciona el diagnóstico?" (1100:6476): 4 pasos sobre fondo azul petróleo.
-export function PasosSection({ lead = LEAD, ctaHref = "#registro", compact = false }: Props) {
+export function PasosSection({ lead = LEAD, ctaHref = DIAGNOSTICO_URL, compact = false }: Props) {
   return (
     <section id="como-funciona" className={compact ? `${styles.section} ${styles.compact}` : styles.section} aria-labelledby="diagnostico-title">
       <div className={styles.stage}>

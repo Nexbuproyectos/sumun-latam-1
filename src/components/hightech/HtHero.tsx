@@ -18,16 +18,17 @@ export function HtHero() {
 
         <div className={styles.copy}>
           {/* En Figma la etiqueta dice "Cultura de alto desempeño" (copia de otra página): se usa el pilar real. */}
-          <p className={styles.tag}>High Tech</p>
+          <p className={styles.tag}>Menos pantallas, más tecnología</p>
           <div className={styles.text}>
             <h1 id="ht-hero-title" className={styles.title}>
-              IA y Data
+              IA pedagógica + datos
               <br />
               Dos turbinas que impulsan el aprendizaje
             </h1>
             <p className={styles.lead}>
-              La tecnología como una herramienta al servicio del aprendizaje
-              activo, el pensamiento crítico y la resolución de problemas
+              En Sumun incorporamos la tecnología en la educación como una
+              herramienta al servicio del aprendizaje activo, el pensamiento
+              crítico y la resolución de problemas.
             </p>
           </div>
         </div>

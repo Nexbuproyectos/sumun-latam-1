@@ -2,6 +2,7 @@ import Image from "next/image";
 
 import styles from "./mcHero.module.css";
 import { RegistroForm } from "./RegistroForm";
+import { DIAGNOSTICO_URL } from "@/components/diagnostico/links";
 
 // Hero de la Masterclass (1100:6515): texto a la izquierda y formulario de inscripción a la derecha.
 export function McHero() {
@@ -49,7 +50,7 @@ export function McHero() {
               </strong>
             </p>
           </div>
-          <a href="#registro" className={`btn ${styles.button}`}>
+          <a href={DIAGNOSTICO_URL} className={`btn ${styles.button}`}>
             Comenzar diagnóstico
           </a>
         </div>

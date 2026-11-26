@@ -6,10 +6,23 @@ import { useEffect, useRef, useState } from "react";
 import styles from "./pilares.module.css";
 import { useAlLlegar } from "./useAlLlegar";
 
-// Pendiente: contenido de los pilares 1 y 2 (solo vino "Gobernanza comprometida", el tercero).
+// Pilares de sumunlatam.com/impacto-social.
 const pilares = [
-  { title: "Pilar 1 (pendiente)", items: [] as string[] },
-  { title: "Pilar 2 (pendiente)", items: [] as string[] },
+  {
+    title: "Gestión Responsable",
+    items: [
+      "Contribuir al desarrollo de nuestros talentos, promoviendo la diversidad y la igualdad",
+      "Actuar para reducir nuestro impacto ambiental",
+    ],
+  },
+  {
+    title: "Impacto en los estudiantes y en los centros educativos",
+    items: [
+      "Ser parte del liderazgo del progreso y la transformación de los centros educativos en América Latina.",
+      "Promover la consideración y el conocimiento sobre los desafíos medioambientales a través de nuestros contenidos.",
+      "Impulsar el cambio para el desarrollo sostenible en alumnos y centros educativos.",
+    ],
+  },
   {
     title: "Gobernanza comprometida",
     items: [

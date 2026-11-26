@@ -23,27 +23,18 @@ const ICON_COLORS: Record<Icono, string> = {
   shield: "#268e9e",
 };
 
-const CONFIDENCIAL: Beneficio = {
-  icon: "shield",
-  title: "Participamos de forma rápida y confidencial",
-  text: "Nuestra participación es rápida y anónima, y suma a un diagnóstico representativo de toda la institución.",
-};
-
-/*
- * Solo "Administrativo" tiene textos en Figma (es la pestaña activa del diseño).
- * Los beneficios de los otros roles son PROVISORIOS: hay que reemplazarlos por los definitivos.
- */
+// Beneficios de cada rol (sumunlatam.com/diagnosticoia).
 const roles: Rol[] = [
   {
     id: "directivos",
     label: "Directivos",
     photo: { src: "/images/diagnostico/directiva.webp", box: styles.fotoDirectivos, img: styles.imgDirectivos },
     beneficios: [
-      { icon: "cpu", title: "Tomamos decisiones con evidencia", text: "Contamos con una lectura clara del nivel de madurez en IA para definir prioridades estratégicas." },
-      { icon: "trending", title: "Proyectamos el crecimiento institucional", text: "Identificamos oportunidades para integrar la IA en el plan de desarrollo de la institución." },
-      { icon: "school", title: "Alineamos a toda la comunidad", text: "Comprendemos cómo vive la IA cada rol y construimos una visión compartida." },
-      { icon: "dashboard", title: "Priorizamos inversiones y recursos", text: "Orientamos la inversión en herramientas y formación hacia donde genera mayor impacto." },
-      { icon: "shield", title: "Lideramos con criterio y seguridad", text: "Definimos lineamientos para un uso ético y responsable de la inteligencia artificial." },
+      { icon: "cpu", title: "Obtenemos claridad sobre la madurez en IA", text: "Visualizamos el nivel de madurez en IA de toda la institución, no solo de un área." },
+      { icon: "trending", title: "Identificamos brechas entre perfiles", text: "Detectamos diferencias entre perfiles (docentes, familias, estudiantes, administrativos) y priorizamos acciones." },
+      { icon: "school", title: "Decidimos con datos concretos", text: "Contamos con información precisa para tomar decisiones y respaldar la inversión en formación o herramientas." },
+      { icon: "dashboard", title: "Alineamos a nuestro equipo con una visión compartida", text: "Compartimos los resultados con nuestro equipo y alineamos un plan institucional de mejora." },
+      { icon: "shield", title: "Posicionamos nuestra institución con evidencia", text: "Posicionamos a la institución como una que mide y gestiona la evolución digital con evidencia." },
     ],
   },
   {
@@ -51,11 +42,11 @@ const roles: Rol[] = [
     label: "Estudiantes",
     photo: { src: "/images/diagnostico/estudiante.webp", box: styles.fotoEstudiantes, img: styles.imgEstudiantes },
     beneficios: [
-      { icon: "cpu", title: "Nuestra voz también cuenta", text: "Compartimos cómo usamos la IA para aprender dentro y fuera del aula." },
-      { icon: "trending", title: "Aprendemos mejor", text: "Ayudamos a identificar dónde la IA puede potenciar nuestro aprendizaje." },
-      { icon: "school", title: "Usamos la IA con responsabilidad", text: "Reflexionamos sobre el uso ético y seguro de las herramientas digitales." },
-      { icon: "dashboard", title: "Mejoramos nuestra experiencia", text: "Contribuimos a priorizar herramientas y recursos que nos sirvan de verdad." },
-      CONFIDENCIAL,
+      { icon: "cpu", title: "Nuestra experiencia importa", text: "Cómo usamos (o no usamos) la IA en el aprendizaje queda visible para la institución." },
+      { icon: "trending", title: "Impulsamos mejoras reales", text: "Contribuimos a que la institución mejore prácticas, recursos y acompañamiento pensados para los estudiantes." },
+      { icon: "school", title: "Nuestra voz influye", text: "Es una forma concreta de participar en decisiones que impactan nuestra experiencia educativa." },
+      { icon: "dashboard", title: "Construimos una mejor institución", text: "Ayudamos a construir una institución más actualizada, inclusiva y alineada con las formas de aprender de hoy." },
+      { icon: "shield", title: "Participamos de forma segura y sin evaluación", text: "Completarlo es breve, anónimo y sin calificación. No hay respuestas correctas o incorrectas." },
     ],
   },
   {
@@ -63,11 +54,11 @@ const roles: Rol[] = [
     label: "Docentes",
     photo: { src: "/images/diagnostico/docente.webp", box: styles.fotoDocentes, img: styles.imgDocentes },
     beneficios: [
-      { icon: "cpu", title: "Visibilizamos nuestras prácticas", text: "Mostramos cómo la IA ya forma parte de la planificación, la enseñanza y la evaluación." },
-      { icon: "trending", title: "Ganamos tiempo para enseñar", text: "Detectamos tareas que la IA puede simplificar para enfocarnos en los estudiantes." },
-      { icon: "school", title: "Nuestra mirada pedagógica guía el diagnóstico", text: "Aportamos criterio sobre cuándo usar IA, cuándo no hacerlo y con qué propósito." },
-      { icon: "dashboard", title: "Identificamos necesidades de formación", text: "Orientamos la capacitación hacia lo que realmente necesitamos en el aula." },
-      CONFIDENCIAL,
+      { icon: "cpu", title: "Nuestra voz cuenta", text: "El diagnóstico refleja cómo se vive la IA en el aula, no solo desde la gestión institucional." },
+      { icon: "trending", title: "Accedemos a formación que responde a nuestras necesidades", text: "Identificamos necesidades reales de formación y acompañamiento pedagógico para fortalecer nuestra práctica docente." },
+      { icon: "school", title: "Obtenemos herramientas pensadas para nuestro trabajo", text: "Contribuimos a que las soluciones de IA en la institución respondan a los desafíos reales de la enseñanza." },
+      { icon: "dashboard", title: "Construimos innovación junto a nuestra comunidad", text: "Fortalecemos una cultura donde la innovación se construye junto a quienes enseñamos cada día." },
+      { icon: "shield", title: "Participamos de forma segura", text: "Responder es rápido, anónimo y nos permite aportar sin exponer opiniones personales." },
     ],
   },
   {
@@ -75,11 +66,11 @@ const roles: Rol[] = [
     label: "Familia",
     photo: { src: "/images/diagnostico/familia.webp", box: styles.fotoFamilia, img: styles.imgFamilia },
     beneficios: [
-      { icon: "cpu", title: "Acompañamos el aprendizaje en casa", text: "Contamos cómo se usa la IA en el hogar y en las tareas escolares." },
-      { icon: "trending", title: "Nos informamos y participamos", text: "Entendemos cómo la institución integra la inteligencia artificial en la formación." },
-      { icon: "school", title: "Nuestra mirada completa el diagnóstico", text: "Aportamos la perspectiva del hogar: la madurez institucional involucra a toda la comunidad." },
-      { icon: "dashboard", title: "Construimos confianza", text: "Conocemos los criterios de uso seguro y responsable de la IA en la institución." },
-      CONFIDENCIAL,
+      { icon: "cpu", title: "Nuestra voz como familia importa", text: "Aportamos la mirada del hogar sobre el uso de la IA y el acompañamiento al aprendizaje de los estudiantes." },
+      { icon: "trending", title: "Confiamos en una institución que escucha", text: "Ayudamos a que la institución comprenda las expectativas, inquietudes y necesidades de las familias." },
+      { icon: "school", title: "Acompañamos la tecnología con confianza", text: "Contribuimos al desarrollo de políticas más claras sobre comunicación, ética y uso responsable de la inteligencia artificial." },
+      { icon: "dashboard", title: "Fortalecemos la alianza familia–escuela", text: "Impulsamos una relación más cercana con la institución para acompañar la evolución digital del colegio." },
+      { icon: "shield", title: "Participamos de forma simple y segura", text: "Responder es rápido, anónimo y no requiere conocimientos técnicos sobre inteligencia artificial." },
     ],
   },
   {
@@ -91,7 +82,7 @@ const roles: Rol[] = [
       { icon: "trending", title: "Ganamos eficiencia en nuestro día a día", text: "Detectamos oportunidades de eficiencia sin perder el foco en el servicio a la comunidad." },
       { icon: "school", title: "Nuestra mirada completa el diagnóstico", text: "Aportamos una perspectiva esencial: la madurez institucional no es solo pedagógica." },
       { icon: "dashboard", title: "Mejoramos procesos y herramientas", text: "Contribuimos a priorizar mejoras en sistemas, flujos y herramientas del día a día." },
-      CONFIDENCIAL,
+      { icon: "shield", title: "Participamos de forma rápida y confidencial", text: "Nuestra participación es rápida y anónima, y suma a un diagnóstico representativo de toda la institución." },
     ],
   },
 ];

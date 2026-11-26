@@ -1,0 +1,345 @@
+/* "Sumun Richmond integration" (2096:6613): 1440 × 1227 en Figma, pero los últimos 200px
+   quedan debajo del recorrido (que empieza en y 1027 de esta sección). */
+.section {
+  position: relative;
+  overflow: hidden;
+  height: 1027px;
+}
+
+/* Fondo: grupo de 1512 × 1238 centrado, 22px por encima de la sección. */
+.fondo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.fondoStage {
+  position: absolute;
+  top: -22px;
+  left: calc(50% - 756px);
+  width: 1512px;
+  height: 1238px;
+}
+
+.aroSumun,
+.luzSumun {
+  position: absolute;
+  top: 51px;
+  left: -338px;
+  width: 1178px;
+  height: 1177px;
+}
+
+.luzSumun {
+  mix-blend-mode: soft-light;
+}
+
+.circuloRichmond {
+  position: absolute;
+  top: 41px;
+  left: 701px;
+  width: 1197px;
+  height: 1197px;
+}
+
+/* Arriba, gris #f5f5f5 que se desvanece hacia abajo. */
+.veloAlto {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1512px;
+  height: 580px;
+  background: linear-gradient(
+    to top,
+    rgba(245, 245, 245, 0) 3.45%,
+    rgba(245, 245, 245, 0.588) 27.88%,
+    rgba(245, 245, 245, 0.789) 41.45%,
+    #f5f5f5 57.76%
+  );
+}
+
+/* Abajo, el círculo oscuro se funde en blanco. */
+.veloBajo {
+  position: absolute;
+  top: 758px;
+  left: 0;
+  width: 1512px;
+  height: 706px;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.79) 38.26%,
+    #fff 65.2%
+  );
+}
+
+.inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 57px;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 112px 96px 0;
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: 47px;
+  align-items: center;
+  text-align: center;
+}
+
+.title {
+  width: 982px;
+  max-width: 100%;
+  font-family: var(--font-figtree), sans-serif;
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 49px;
+  color: #003d4c;
+  text-box: trim-both cap alphabetic;
+}
+
+.lead {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 26px;
+  color: #41616a;
+  text-box: trim-both cap alphabetic;
+}
+
+/* Caja de 1276 × 589 con las dos capas y el botón. */
+.capas {
+  position: relative;
+  flex: none;
+  width: 1276px;
+  height: 589px;
+}
+
+.capa {
+  position: absolute;
+  top: 163px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  align-items: center;
+  width: 549px;
+  text-align: center;
+}
+
+.sumun {
+  left: 46px;
+  color: #004656;
+}
+
+.richmond {
+  left: 681px;
+  color: #fefefe;
+}
+
+.logoSumun {
+  width: 160.077px;
+  height: 49.237px;
+}
+
+.logoRichmond {
+  width: 219px;
+  height: 77px;
+  object-fit: cover;
+}
+
+.capaContent {
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+  align-items: center;
+  width: 100%;
+}
+
+.capaTitle {
+  font-family: var(--font-figtree), sans-serif;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 30px;
+  text-box: trim-both cap alphabetic;
+}
+
+.capaText {
+  width: 421px;
+  max-width: 100%;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 26px;
+  text-box: trim-both cap alphabetic;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13.231px;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.chipSumun,
+.chipRichmond {
+  padding: 9.923px 16.538px;
+  font-size: 16.538px;
+  font-weight: 700;
+  line-height: normal;
+  white-space: nowrap;
+  border-radius: 999px;
+}
+
+.chipSumun {
+  color: #004656;
+  background: #fff;
+}
+
+.chipRichmond {
+  color: #f15a2e;
+  background: #fff0eb;
+}
+
+/* Botón con borde degradado (naranja → blanco → celeste) y brillo detrás. Centrado en x 640.8. */
+.cta {
+  position: absolute;
+  top: 505px;
+  left: 640.8px;
+  transform: translateX(-50%);
+}
+
+.brillo {
+  position: absolute;
+  top: calc(50% - 28.5px + 1px);
+  left: calc(50% - 152.5px + 2px);
+  width: 305px;
+  height: 57px;
+  background: linear-gradient(90deg, #00b9ff, #fefefe 45%, #ff6f00);
+  border-radius: 42.618px;
+  filter: blur(9.973px);
+}
+
+.ctaLink {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 279.574px;
+  height: 46.88px;
+  padding: 0 28px;
+  font-family: var(--font-figtree), sans-serif;
+  font-size: 16.326px;
+  font-weight: 700;
+  color: #004656;
+  white-space: nowrap;
+  isolation: isolate;
+  transition: translate 0.25s ease;
+}
+
+/* La píldora de Figma (Union) con sus sombras: el SVG excede la caja 11.12% / 4.4% / 37.08% / 3.68%. */
+.ctaLink::before {
+  position: absolute;
+  inset: -11.12% -4.4% -37.08% -3.68%;
+  z-index: -1;
+  content: "";
+  background: url("/images/ingles/union.svg") center / 100% 100% no-repeat;
+}
+
+.ctaLink:hover {
+  translate: 0 -2px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1100px) {
+  .section {
+    height: auto;
+    padding-bottom: 96px;
+    background: #f5f5f5;
+  }
+
+  .fondo {
+    display: none;
+  }
+
+  .inner {
+    gap: 48px;
+    padding: 96px 40px 0;
+  }
+
+  .capas {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    align-items: center;
+    width: 100%;
+    height: auto;
+  }
+
+  .capa {
+    position: static;
+    width: 100%;
+    max-width: 640px;
+    padding: 48px 32px;
+    border-radius: 32px;
+  }
+
+  .sumun {
+    background: #fff;
+  }
+
+  .richmond {
+    background: #004656;
+  }
+
+  .cta {
+    position: relative;
+    top: auto;
+    left: auto;
+    margin-top: 16px;
+    transform: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .inner {
+    padding: 72px 16px 0;
+  }
+
+  .heading {
+    gap: 28px;
+  }
+
+  .title {
+    font-size: 32px;
+    line-height: 36px;
+  }
+
+  .lead {
+    font-size: 17px;
+    line-height: 24px;
+  }
+
+  .capa {
+    padding: 40px 20px;
+  }
+
+  .capaTitle {
+    font-size: 24px;
+    line-height: 28px;
+  }
+
+  .capaText {
+    font-size: 17px;
+    line-height: 24px;
+  }
+
+  .ctaLink {
+    white-space: normal;
+  }
+}

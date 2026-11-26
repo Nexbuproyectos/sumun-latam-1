@@ -396,3 +396,31 @@
     transform: rotate(-146.374deg);
   }
 }
+
+/* Cada nota es clickeable a través del título (el enlace se estira sobre la tarjeta). */
+.destacada,
+.nota {
+  position: relative;
+}
+
+.notaLink {
+  color: inherit;
+  text-decoration: none;
+}
+
+.notaLink::after {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  content: "";
+}
+
+.notaLink:focus-visible {
+  outline: none;
+}
+
+.destacada:has(.notaLink:focus-visible),
+.nota:has(.notaLink:focus-visible) {
+  outline: 3px solid #00b9ff;
+  outline-offset: 4px;
+}

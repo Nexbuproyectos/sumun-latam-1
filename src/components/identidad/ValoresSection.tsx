@@ -7,14 +7,29 @@ import styles from "./valores.module.css";
 const valores = [
   {
     title: "Excelencia",
-    text: "Nos comprometemos con estándares altos, decisiones informadas, hábitos y resultados sostenibles que eleven la calidad de toda la comunidad educativa",
+    text: "Nos comprometemos con estándares altos, decisiones informadas, hábitos y resultados sostenibles que eleven la calidad de toda la comunidad educativa.",
   },
-  // Pendiente: el texto de estos valores no está en el diseño.
-  { title: "Compromiso compartido", text: "" },
-  { title: "Mentalidad de crecimiento", text: "" },
-  { title: "Valentía", text: "" },
-  { title: "Responsabilidad", text: "" },
+  // Textos de sumunlatam.com/identidad.
+  { title: "Compromiso compartido", text: "Fomentamos una cultura donde estudiantes, docentes y familias construyen juntos." },
+  { title: "Mentalidad de crecimiento", text: "Transformamos la intuición en evidencia, y la práctica en conocimiento riguroso." },
+  { title: "Valentía", text: "Nos atrevemos a cuestionar lo obvio, hackear lo habitual y construir nuevas respuestas." },
+  {
+    title: "Responsabilidad",
+    text: "Usamos la IA y la data para acompañar, no para reemplazar, con una mirada ética al servicio del aprendizaje.",
+  },
 ];
+
+// Misión y visión (sumunlatam.com/identidad).
+const declaraciones = {
+  Misión: {
+    title: "Nuestra misión",
+    text: "Impulsamos a las comunidades educativas en la construcción de una cultura de alto rendimiento, potenciando el aprendizaje con IA, datos y personalizando la enseñanza.",
+  },
+  Visión: {
+    title: "Nuestra visión",
+    text: "Ser la fuerza transformadora que redefine la educación en Latinoamérica, hiperpersonalizando la experiencia de aprendizaje de cada estudiante, para construir juntos un futuro más sostenible e inclusivo.",
+  },
+};
 
 const tabs = ["Misión", "Visión", "Valores"] as const;
 type Tab = (typeof tabs)[number];
@@ -144,8 +159,10 @@ export function ValoresSection() {
               </div>
             </>
           ) : (
-            // Pendiente: contenido de Misión y Visión (no está en el diseño recibido).
-            <h2 className={styles.title}>{activa}</h2>
+            <>
+              <h2 className={styles.title}>{declaraciones[activa].title}</h2>
+              <p className={`${styles.text} ${styles.declaracion}`}>{declaraciones[activa].text}</p>
+            </>
           )}
         </div>
       </div>

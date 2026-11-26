@@ -1,8 +1,11 @@
 import Image from "next/image";
 
-import styles from "./video.module.css";
+import { VideoConPortada } from "@/components/shared/VideoConPortada";
 
-// Video de Cristóbal Cobo + invitación (1100:6457). Aún no hay video real: se muestra la portada.
+import styles from "./video.module.css";
+import { COBO_VIDEO_URL, DIAGNOSTICO_URL, ESTUDIO_URL } from "@/components/diagnostico/links";
+
+// Video de Cristóbal Cobo + invitación (1100:6457). Al tocar la portada se reproduce el video.
 export function VideoSection() {
   return (
     <section className={styles.section} aria-labelledby="criterio-title">
@@ -11,7 +14,7 @@ export function VideoSection() {
           <Image src="/images/masterclass/ola-video.png" width={2880} height={2880} sizes="1085px" alt="" />
         </div>
 
-        <div className={styles.video}>
+        <VideoConPortada src={COBO_VIDEO_URL} className={styles.video} label="Cristóbal Cobo: la IA en educación funciona solo cuando se implementa con criterio">
           <Image
             src="/images/masterclass/video-cobo.jpg"
             width={2275}
@@ -27,7 +30,7 @@ export function VideoSection() {
             width={89.677}
             height={88}
           />
-        </div>
+        </VideoConPortada>
 
         <div className={styles.copy}>
           <p className={styles.eyebrow}>Cristóbal Cobo</p>
@@ -56,14 +59,14 @@ export function VideoSection() {
             </p>
           </div>
           <div className={styles.buttons}>
-            <a href="#registro" className={`btn ${styles.primary}`}>
+            <a href={DIAGNOSTICO_URL} className={`btn ${styles.primary}`}>
               Comenzar diagnóstico
             </a>
             <a href="#registro" className={`btn ${styles.secondary}`}>
               Registrarme en la Masterclass
             </a>
           </div>
-          <a href="#" className={styles.descarga}>
+          <a href={ESTUDIO_URL} target="_blank" rel="noopener noreferrer" className={styles.descarga}>
             <img loading="lazy" decoding="async" src="/images/masterclass/archivo.svg" alt="" width={20} height={20} />
             <span>Descargar estudio completo</span>
           </a>

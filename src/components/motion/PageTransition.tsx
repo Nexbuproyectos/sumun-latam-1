@@ -26,7 +26,9 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
 
   return (
     <ViewTransition enter="page-enter" exit="page-exit" default="none">
-      <div className={firstPaint ? `${styles.page} ${styles.firstPaint}` : styles.page}>{children}</div>
+      <div data-page className={firstPaint ? `${styles.page} ${styles.firstPaint}` : styles.page}>
+        {children}
+      </div>
     </ViewTransition>
   );
 }

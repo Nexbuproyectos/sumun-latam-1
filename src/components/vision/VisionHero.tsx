@@ -26,12 +26,16 @@ export function VisionHero() {
 
         <div className={styles.copy}>
           <h1 id="vision-hero-title" className={styles.title}>
-            Conoce nuestro sistema educativo
+            El ecosistema educativo para evolucionar el aprendizaje
           </h1>
           <p className={styles.lead}>
-            Sumun hackea los procesos del aprendizaje. Reconfigura la manera en
-            la que el acto educativo sucede y pone al servicio de los colegios
-            las herramientas necesarias y las mejores prácticas para hacerlo.
+            Reconfiguramos la manera en que el acto educativo sucede. La
+            combinación de piel de papel y corazón digital da vida a tres pilares
+            fundamentales: inteligencia curricular, menos pantallas, más
+            tecnología y una cultura de la evolución. Juntos conectan a toda la
+            comunidad educativa alrededor de un mismo propósito: potenciar los
+            logros de aprendizaje y ayudar a cada estudiante a alcanzar su mejor
+            versión.
           </p>
         </div>
 

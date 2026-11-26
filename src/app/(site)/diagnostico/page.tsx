@@ -31,7 +31,7 @@ export default function Diagnostico() {
         <ReporteSection />
         <DiagVideoSection />
         <EvolucionCarousel />
-        <CompromisoSection buttonLabel="Conoce Sumun" buttonHref="/identidad" className={styles.compromiso} alto />
+        <CompromisoSection buttonLabel="Conoce Sumun" buttonHref="/impacto-social" className={styles.compromiso} alto />
       </main>
     </PageTransition>
   );

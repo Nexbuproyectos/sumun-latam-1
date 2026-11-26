@@ -1,0 +1,122 @@
+/* "Sumun Garden": encabezado de 1200 en x 126; dos filas de 1189 (3 columnas de ~320) en x 127. */
+.section {
+  max-width: 1439px;
+  margin: 0 auto;
+  padding: 120px 126px 110px;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  align-items: center;
+  color: #003d4c;
+  text-align: center;
+}
+
+.title {
+  font-family: var(--font-figtree), sans-serif;
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 49px;
+  text-box: trim-both cap alphabetic;
+}
+
+.lead {
+  max-width: 784px;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 320px);
+  gap: 102px 0;
+  justify-content: space-between;
+  max-width: 1189px;
+  padding: 0;
+  margin: 108px 0 0 1px;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Los íconos tienen alturas distintas (77–96px): se alinean abajo para que los títulos queden parejos. */
+.icono {
+  display: flex;
+  align-items: flex-end;
+  height: 96px;
+}
+
+.icono img {
+  display: block;
+  width: auto;
+  max-width: none;
+}
+
+.nombre {
+  margin-top: 43px;
+  font-family: var(--font-figtree), sans-serif;
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1;
+  color: #f15a2e;
+  text-box: trim-both cap alphabetic;
+}
+
+.texto {
+  margin-top: 16px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #003d4c;
+}
+
+.texto strong {
+  font-weight: 700;
+}
+
+@media (max-width: 1100px) {
+  .section {
+    padding: 96px 40px 80px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 64px 48px;
+    margin-top: 64px;
+  }
+}
+
+@media (max-width: 600px) {
+  .section {
+    padding: 72px 16px 64px;
+  }
+
+  .title {
+    font-size: 34px;
+    line-height: 38px;
+  }
+
+  .lead {
+    font-size: 17px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .icono {
+    height: 80px;
+  }
+
+  .nombre {
+    margin-top: 28px;
+    font-size: 32px;
+  }
+}

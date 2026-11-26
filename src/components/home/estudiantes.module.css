@@ -32,6 +32,14 @@
   text-box: trim-both cap alphabetic;
 }
 
+.subtitle {
+  margin: -32px 0 0;
+  font-family: var(--font-figtree), sans-serif;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 34px;
+}
+
 .lead {
   margin: -28px 0 0;
   font-family: var(--font-manrope), sans-serif;

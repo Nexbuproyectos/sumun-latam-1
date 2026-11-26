@@ -18,9 +18,10 @@ const navItems: NavItem[] = [
     href: "/vision-general",
     items: [
       { label: "Visión general", href: "/vision-general", description: "Nuestro sistema educativo" },
-      { label: "High Tech", href: "/high-tech", description: "IA y datos al servicio del aprendizaje" },
       { label: "Inteligencia curricular", href: "/inteligencia-curricular", description: "Micro y macrohabilidades" },
-      { label: "Cultura de alto desempeño", href: "/cultura-de-alto-desempeno", description: "Mucho más que solo ambiente" },
+      { label: "Menos pantallas, más tecnología", href: "/menos-pantallas-mas-tecnologia", description: "IA y datos al servicio del aprendizaje" },
+      { label: "Cultura de la evolución", href: "/cultura-de-la-evolucion", description: "Mucho más que solo ambiente" },
+      { label: "Inglés", href: "/ingles", description: "Sumun + Richmond Solution" },
     ],
   },
   {
@@ -57,8 +58,9 @@ const navItems: NavItem[] = [
 const PILL_ROUTES = [
   "/vision-general",
   "/inteligencia-curricular",
-  "/cultura-de-alto-desempeno",
-  "/high-tech",
+  "/cultura-de-la-evolucion",
+  "/menos-pantallas-mas-tecnologia",
+  "/ingles",
   // Vistas de la rama vistas-yohan que en Figma llevan el header como píldora blanca.
   "/tutor-ia",
   "/conversaciones-sumun",

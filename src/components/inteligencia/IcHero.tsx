@@ -24,11 +24,14 @@ export function IcHero() {
           <p className={styles.tag}>Inteligencia Curricular</p>
           <div className={styles.text}>
             <h1 id="ic-hero-title" className={styles.title}>
-              Micro y Macrohabilidades
+              Convertimos el currículo en decisiones que impulsan el aprendizaje.
             </h1>
             <p className={styles.lead}>
-              Potenciamos el desarrollo de habilidades medibles de los
-              estudiantes para que aprendan más y logren mejores resultados.
+              <strong>
+                Una metodología que traduce competencias y habilidades en
+                evidencias medibles para acompañar la evolución de cada
+                estudiante con mayor precisión y mejores resultados.
+              </strong>
             </p>
           </div>
         </div>

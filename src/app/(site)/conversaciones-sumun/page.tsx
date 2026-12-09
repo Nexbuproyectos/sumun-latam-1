@@ -1,5 +1,7 @@
 import { ArticulosSection } from "@/components/conversaciones-sumun/ArticulosSection";
+import { FiltrosSection } from "@/components/conversaciones-sumun/FiltrosSection";
 import { HeroSection } from "@/components/conversaciones-sumun/HeroSection";
+import { IdeasSection } from "@/components/conversaciones-sumun/IdeasSection";
 import { NovedadesSection } from "@/components/conversaciones-sumun/NovedadesSection";
 import { ProtagonistasSection } from "@/components/conversaciones-sumun/ProtagonistasSection";
 import { PageTransition } from "@/components/motion/PageTransition";
@@ -11,6 +13,8 @@ export default function ConversacionesSumun() {
         <HeroSection />
         <ProtagonistasSection />
         <NovedadesSection />
+        <FiltrosSection />
+        <IdeasSection />
         <ArticulosSection />
       </main>
     </PageTransition>

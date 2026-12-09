@@ -29,7 +29,7 @@ const columnas = [
       { label: "Sumun Data Center", href: `${SITIO}/sumun-data-center/` },
       { label: "Sumun Home", href: `${SITIO}/sumun-home/` },
       { label: "Sumun Office", href: `${SITIO}/sumun-office/` },
-      { label: "Prensa", href: `${SITIO}/prensa/` },
+      { label: "Prensa", href: "/prensa" },
     ],
   },
 ];

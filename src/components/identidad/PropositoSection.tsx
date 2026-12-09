@@ -35,7 +35,7 @@ export function PropositoSection() {
           Nuestro propósito
         </h2>
         <p className={styles.lead}>
-          Lideramos la (r)evolución educativa para que cada estudiante alcance su
+          Lideramos la revolución educativa para que cada estudiante alcance su
           máximo nivel de logro y crezca hacia su mejor versión.
         </p>
       </div>

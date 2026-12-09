@@ -50,7 +50,7 @@ export const defaultBannerSlides: BannerSlide[] = [
         { key: "a", text: "Lideramos " },
         {
           key: "b",
-          text: "la (r)evolución del aprendizaje ",
+          text: "la revolución del aprendizaje ",
           marks: ["strong"],
         },
         { key: "c", text: "para alcanzar la mejor versión" },

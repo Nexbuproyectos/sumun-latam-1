@@ -256,6 +256,24 @@
   }
 }
 
+/* Notebooks de 14" (1101–1439): con la columna más angosta el texto largo empujaba el botón
+   sobre los puntos del slider. Título y bajada un poco más chicos para que todo entre. */
+@media (min-width: 1101px) and (max-width: 1439px) {
+  .copyCompact {
+    gap: 26px;
+  }
+
+  .copyCompact .heading {
+    font-size: 40px;
+    line-height: 44px;
+  }
+
+  .copyCompact .text {
+    font-size: 16px;
+    line-height: 1.45;
+  }
+}
+
 .text {
   width: 100%;
   max-width: 446px;

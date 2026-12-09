@@ -21,8 +21,9 @@
 }
 
 .title {
-  flex: none;
-  width: 650px;
+  /* Puede achicarse un poco en notebooks de 14" para que la bajada no quede tan angosta. */
+  flex: 0 1 650px;
+  min-width: 520px;
   font-family: var(--font-figtree), sans-serif;
   font-size: 48px;
   font-weight: 400;
@@ -161,7 +162,9 @@
   }
 
   .title {
+    flex: none;
     width: auto;
+    min-width: 0;
     max-width: 650px;
   }
 

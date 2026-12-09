@@ -12,7 +12,7 @@
   align-items: flex-start;
   max-width: 1440px;
   margin: 0 auto;
-  padding: 0 121px;
+  padding: 0 clamp(40px, 8.4vw, 121px);
 }
 
 .copy {
@@ -50,7 +50,8 @@
 .resultados {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 34px;
+  /* La separación se achica con la columna para que los tres resultados entren en una fila. */
+  gap: 8px clamp(16px, 2.4vw, 34px);
   padding: 0;
   margin: 0;
   list-style: none;

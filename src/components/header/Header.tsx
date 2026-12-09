@@ -9,7 +9,12 @@ import { prefetchRouteAssets } from "@/components/motion/routeAssets";
 import styles from "./header.module.css";
 
 type SubItem = { label: string; href: string; description?: string };
-type NavItem = { label: string; href: string; items?: SubItem[] };
+// Menú grande (como "Actualidad" en sumunlatam.com): bajada, columnas y una tarjeta destacada a la derecha.
+type Mega = {
+  text: string;
+  feature: { image: string; title: string; text: string; href: string; cta: string };
+};
+type NavItem = { label: string; href: string; items?: SubItem[]; mega?: Mega };
 
 // Las secciones sin página propia llevan a su bloque del home (ancla).
 const navItems: NavItem[] = [
@@ -42,17 +47,30 @@ const navItems: NavItem[] = [
       { label: "Nuestros aliados", href: "/#aliados" },
     ],
   },
+  // Igual que el menú publicado en sumunlatam.com: "Actualidad" agrupa recursos, prensa y noticias.
   {
-    label: "Recursos",
-    href: "/tutor-ia",
+    label: "Actualidad",
+    href: "/recursos",
     items: [
-      { label: "Tutor IA", href: "/tutor-ia", description: "Aprendizaje personalizado 24/7" },
-      { label: "Diagnóstico IA", href: "/diagnostico", description: "Madurez en IA de su institución" },
-      { label: "Masterclass", href: "/masterclass", description: "Cómo incorporar IA en educación" },
+      { label: "Recursos", href: "/recursos", description: "Encuentra herramientas, materiales y contenidos para enriquecer la experiencia educativa." },
+      { label: "Prensa", href: "/prensa", description: "Conoce las novedades, participaciones y menciones de Sumun en medios y eventos." },
+      { label: "Noticias", href: "/noticias", description: "Descubre las últimas novedades, proyectos y avances de Sumun en educación y tecnología." },
     ],
+    mega: {
+      text: "Mantente al día con las novedades, recursos y contenidos que acompañan la evolución de la educación.",
+      feature: {
+        image: "/images/header/actualidad-conversaciones.webp",
+        title: "Conversaciones Sumun",
+        text: "Ideas, experiencias y nuevas miradas para conversar sobre el presente y futuro de la educación.",
+        href: "/conversaciones-sumun",
+        cta: "Saber más",
+      },
+    },
   },
-  { label: "Noticias", href: "/#novedades" },
+  { label: "Diagnóstico IA", href: "/diagnostico" },
 ];
+
+const isInternal = (href: string) => href.startsWith("/");
 
 // Páginas con hero oscuro: el header va en una píldora blanca (variante de Figma).
 const PILL_ROUTES = [
@@ -74,6 +92,7 @@ const PREFETCH_ROUTES = Array.from(
   new Set(
     navItems
       .flatMap((item) => [item.href, ...(item.items ?? []).map((sub) => sub.href)])
+      .filter(isInternal)
       .map((href) => href.split("#")[0] || "/"),
   ),
 );
@@ -152,7 +171,8 @@ export function Header() {
     setMenu(label);
     navItems
       .find((item) => item.label === label)
-      ?.items?.forEach((sub) => {
+      ?.items?.filter((sub) => isInternal(sub.href))
+      .forEach((sub) => {
         router.prefetch(sub.href.split("#")[0] || "/");
         // Y sus imágenes principales, para que al hacer click la página entre sin esperar.
         prefetchRouteAssets(sub.href);
@@ -199,7 +219,7 @@ export function Header() {
             return (
               <div
                 key={item.label}
-                className={styles.navItem}
+                className={item.mega ? `${styles.navItem} ${styles.navItemMega}` : styles.navItem}
                 onMouseEnter={() => openMenu(item.label)}
                 onMouseLeave={scheduleClose}
                 onFocus={() => openMenu(item.label)}
@@ -226,25 +246,64 @@ export function Header() {
                   />
                 </button>
 
-                <div id={panelId} className={expanded ? `${styles.dropdown} ${styles.dropdownOpen}` : styles.dropdown}>
-                  <ul className={styles.dropdownList}>
-                    {item.items.map((sub) => (
-                      <li key={sub.label}>
-                        <Link
-                          href={sub.href}
-                          className={sub.href === pathname ? `${styles.dropdownLink} ${styles.dropdownLinkActive}` : styles.dropdownLink}
-                          tabIndex={expanded ? 0 : -1}
-                          onClick={() => setMenu(null)}
-                        >
-                          <span className={styles.dropdownLabel}>{sub.label}</span>
-                          {sub.description ? (
-                            <span className={styles.dropdownDesc}>{sub.description}</span>
-                          ) : null}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                {item.mega ? (
+                  <div
+                    id={panelId}
+                    className={expanded ? `${styles.dropdown} ${styles.megaDropdown} ${styles.dropdownOpen}` : `${styles.dropdown} ${styles.megaDropdown}`}
+                  >
+                    <div className={styles.mega}>
+                      <div className={styles.megaMain}>
+                        <p className={styles.megaTitle}>{item.label}</p>
+                        <p className={styles.megaText}>{item.mega.text}</p>
+                        <ul className={styles.megaGrid}>
+                          {item.items.map((sub) => (
+                            <li key={sub.label}>
+                              <Link href={sub.href} className={styles.megaItem} tabIndex={expanded ? 0 : -1} onClick={() => setMenu(null)}>
+                                <span className={styles.megaItemTitle}>
+                                  {sub.label}
+                                  <span aria-hidden="true">→</span>
+                                </span>
+                                {sub.description ? <span className={styles.megaItemText}>{sub.description}</span> : null}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                      <Link href={item.mega.feature.href} className={styles.megaFeature} tabIndex={expanded ? 0 : -1} onClick={() => setMenu(null)}>
+                        <span className={styles.megaFoto}>
+                          <img src={item.mega.feature.image} alt="" width={809} height={740} loading="lazy" decoding="async" />
+                          <span className={styles.megaPlay} aria-hidden="true" />
+                        </span>
+                        <span className={styles.megaFeatureTitle}>{item.mega.feature.title}</span>
+                        <span className={styles.megaFeatureText}>{item.mega.feature.text}</span>
+                        <span className={styles.megaCta}>
+                          {item.mega.feature.cta}
+                          <span aria-hidden="true">→</span>
+                        </span>
+                      </Link>
+                    </div>
+                  </div>
+                ) : (
+                  <div id={panelId} className={expanded ? `${styles.dropdown} ${styles.dropdownOpen}` : styles.dropdown}>
+                    <ul className={styles.dropdownList}>
+                      {item.items.map((sub) => (
+                        <li key={sub.label}>
+                          <Link
+                            href={sub.href}
+                            className={sub.href === pathname ? `${styles.dropdownLink} ${styles.dropdownLinkActive}` : styles.dropdownLink}
+                            tabIndex={expanded ? 0 : -1}
+                            onClick={() => setMenu(null)}
+                          >
+                            <span className={styles.dropdownLabel}>{sub.label}</span>
+                            {sub.description ? (
+                              <span className={styles.dropdownDesc}>{sub.description}</span>
+                            ) : null}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </div>
             );
           })}

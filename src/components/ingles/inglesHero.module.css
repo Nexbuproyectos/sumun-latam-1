@@ -263,6 +263,61 @@
 
 /* ---------- Responsive ---------- */
 
+/* Notebooks (14"): la escena se ancla a la derecha y se escala desde la esquina inferior derecha,
+   así las tarjetas no pisan el texto ni quedan cortadas contra el borde. */
+@media (min-width: 1101px) and (max-width: 1438px) {
+  .copy {
+    left: clamp(40px, 8.7vw, 125.2px);
+  }
+
+  .scene {
+    right: 0;
+    left: auto;
+    transform: scale(0.9);
+    transform-origin: right bottom;
+  }
+}
+
+@media (min-width: 1101px) and (max-width: 1360px) {
+  .scene {
+    transform: scale(0.85);
+  }
+}
+
+@media (min-width: 1101px) and (max-width: 1280px) {
+  .copy {
+    width: 460px;
+  }
+
+  .title {
+    font-size: 48px;
+    line-height: 52px;
+  }
+
+  .scene {
+    transform: scale(0.8);
+  }
+}
+
+@media (min-width: 1101px) and (max-width: 1200px) {
+  .copy {
+    width: 430px;
+  }
+
+  .title {
+    font-size: 44px;
+    line-height: 48px;
+  }
+
+  .lead {
+    font-size: 16px;
+  }
+
+  .scene {
+    transform: scale(0.7);
+  }
+}
+
 /* Pantallas medianas: el texto arriba y la escena debajo, recortada a la zona del estudiante
    (x 480–1439, y 119–889) y escalada. */
 @media (max-width: 1100px) {

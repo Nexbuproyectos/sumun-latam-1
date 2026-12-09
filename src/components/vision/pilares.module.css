@@ -6,7 +6,8 @@
   align-items: center;
   max-width: 1358px;
   margin: 111px auto 0;
-  padding: 0 16px;
+  /* 41px de margen como en Figma (1440); en notebooks de 14" la tarjeta ya no toca los bordes. */
+  padding: 0 clamp(16px, 3vw, 41px);
   box-sizing: content-box;
 }
 

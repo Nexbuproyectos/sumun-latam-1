@@ -108,7 +108,8 @@
   text-box: trim-both cap alphabetic;
 }
 
-@media (max-width: 1360px) {
+/* Desde 1439 (antes 1360): en notebooks de 14" el título de 634px se cortaba contra el borde derecho. */
+@media (max-width: 1439px) {
   .copy {
     left: auto;
     right: 40px;

@@ -1,7 +1,8 @@
 .section {
   position: relative;
   overflow: hidden;
-  background: #004656;
+  /* Home Diciembre (1190:2763): versión clara, continúa el blanco del bloque Tutor. */
+  background: #fff;
 }
 
 /* Lienzo del frame de Figma (1448 × 931). */
@@ -10,7 +11,7 @@
   max-width: 1448px;
   min-height: 931px;
   margin: 0 auto;
-  padding: 144px 0 0;
+  padding: 109px 0 0;
 }
 
 /* Elemento 3D (871.2 × 702) girado; mismos cálculos que el banner. */
@@ -31,7 +32,9 @@
   height: 100%;
 }
 
+/* El diseño nuevo solo conserva el elemento inferior derecho. */
 .decorTop {
+  display: none;
   top: -380px;
   left: -37.09%;
   transform: rotate(-17.58deg);
@@ -52,7 +55,7 @@
   align-items: center;
   width: min(1309.57px, calc(100% - 32px));
   margin: 0 auto;
-  color: #fefefe;
+  color: #004656;
   transform: translateX(-2.21px);
 }
 

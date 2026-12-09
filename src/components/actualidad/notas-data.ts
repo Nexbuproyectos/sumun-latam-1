@@ -114,13 +114,6 @@ export const prensa: Nota[] = [
     etiquetas: ["Prensa escrita","Prensa"],
   },
   {
-    title: "La capital chilena recibe a referentes internacionales en educación e innovación en SUMUN 2025,",
-    excerpt: "La capital chilena recibe a referentes internacionales en educación e innovación en SUMUN 2025,",
-    href: "https://sumunlatam.com/la-capital-chilena-recibe-a-referentes-internacionales-en-educacion-e-innovacion-en-sumun-2025/",
-    image: "/images/actualidad/prensa/la-capital-chilena-recibe-a-referentes-internacionales-en-ed-2.webp",
-    etiquetas: ["Prensa escrita","Prensa"],
-  },
-  {
     title: "SUMUN 2025: la cita que pondrá sobre la mesa la educación en Latinoamérica",
     excerpt: "Conferencias, talleres y experiencias inmersivas marcarán la agenda de: Hackeando la ciudad, el evento que une en Chile, innovación, cultura y futuro educativo.",
     href: "https://sumunlatam.com/sumun-2025-la-cita-que-pondra-sobre-la-mesa-la-educacion-en-latinoamerica/",
@@ -194,7 +187,7 @@ export const noticias: Nota[] = [
   },
   {
     title: "Lo que vi en Alpha School Austin: ¿Es este el futuro de la educación?",
-    excerpt: "Lo más valioso de la visita no fue descubrir \"la escuela del futuro\", sino",
+    excerpt: "Lo más valioso de la visita no fue descubrir \"la escuela del futuro\", sino observar cómo una institución se atreve a cuestionar supuestos fundamentales sobre cómo debe verse la educación.",
     href: "https://sumunlatam.com/lo-que-vi-en-alpha-school-austin-es-este-el-futuro-de-la-educacion/",
     image: "/images/actualidad/noticias/lo-que-vi-en-alpha-school-austin-es-este-el-futuro-de-la-edu.webp",
     categoria: "Novedades",

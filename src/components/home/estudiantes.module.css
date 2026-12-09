@@ -9,13 +9,13 @@
   max-width: 1440px;
   min-height: 1077px;
   margin: 0 auto;
-  padding-top: 135px;
+  padding-top: 184px;
 }
 
 .intro {
   display: flex;
   flex-direction: column;
-  gap: 48px;
+  gap: 20px;
   align-items: center;
   width: min(1185px, calc(100% - 48px));
   margin-left: max(24px, 9.27%);
@@ -32,16 +32,8 @@
   text-box: trim-both cap alphabetic;
 }
 
-.subtitle {
-  margin: -32px 0 0;
-  font-family: var(--font-figtree), sans-serif;
-  font-size: 28px;
-  font-weight: 600;
-  line-height: 34px;
-}
-
 .lead {
-  margin: -28px 0 0;
+  margin: 0;
   font-family: var(--font-manrope), sans-serif;
   font-size: 18px;
   font-weight: 500;
@@ -69,6 +61,28 @@
     color 0.2s ease;
 }
 
+/* Botones bajo las tarjetas (Figma 1190:3878: top 941, centrados). */
+.botones {
+  position: absolute;
+  top: 941px;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  display: flex;
+  gap: 11px;
+  justify-content: center;
+}
+
+.buttonPrimary {
+  background: #004656;
+  color: #fff;
+}
+
+.buttonClaro {
+  background: #fefefe;
+  color: #0083af;
+}
+
 .button:hover {
   background: var(--celeste, #00b9ff);
   border-color: var(--celeste, #00b9ff);
@@ -78,7 +92,7 @@
 
 .cards {
   position: absolute;
-  top: 413px;
+  top: 350px;
   left: 7.64%;
   width: 1185px;
   height: 615px;
@@ -342,6 +356,14 @@
     padding: 0 16px;
   }
 
+  .botones {
+    position: relative;
+    top: auto;
+    flex-wrap: wrap;
+    margin-top: 48px;
+    padding: 0 16px;
+  }
+
   .item,
   .itemActive,
   .item:nth-child(n),
@@ -359,7 +381,6 @@
   }
 
   .lead {
-    margin-top: -24px;
     font-size: 16px;
   }
 

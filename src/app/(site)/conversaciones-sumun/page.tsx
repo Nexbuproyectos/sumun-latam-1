@@ -1,10 +1,16 @@
-import { ArticulosSection } from "@/components/conversaciones-sumun/ArticulosSection";
+import type { Metadata } from "next";
+
 import { FiltrosSection } from "@/components/conversaciones-sumun/FiltrosSection";
 import { HeroSection } from "@/components/conversaciones-sumun/HeroSection";
 import { IdeasSection } from "@/components/conversaciones-sumun/IdeasSection";
 import { NovedadesSection } from "@/components/conversaciones-sumun/NovedadesSection";
 import { ProtagonistasSection } from "@/components/conversaciones-sumun/ProtagonistasSection";
 import { PageTransition } from "@/components/motion/PageTransition";
+
+export const metadata: Metadata = {
+  title: "Conversaciones Sumun | Sumun Latam",
+  description: "Ideas, experiencias y nuevas miradas para conversar sobre el presente y futuro de la educación.",
+};
 
 export default function ConversacionesSumun() {
   return (
@@ -15,7 +21,6 @@ export default function ConversacionesSumun() {
         <NovedadesSection />
         <FiltrosSection />
         <IdeasSection />
-        <ArticulosSection />
       </main>
     </PageTransition>
   );

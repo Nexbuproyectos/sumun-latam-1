@@ -28,6 +28,32 @@ const textComponents: PortableTextComponents = {
 
 const MASK_URL = "/images/banner/anillo-frente-mask.svg";
 
+// Cantidad de caracteres de un texto de Sanity (bloques de Portable Text).
+function largo(blocks: BannerSlide["title"]) {
+  return blocks.reduce(
+    (total, block) =>
+      total + ((block.children as { text?: string }[] | undefined) ?? []).reduce((sum, child) => sum + (child.text?.length ?? 0), 0),
+    0,
+  );
+}
+
+/*
+ * Título + bajada largos: el texto arranca más arriba y el título es más chico.
+ * Se decide por el largo (además de la marca a mano) porque los textos se editan en Sanity:
+ * con uno largo sin marcar, el botón quedaba encima de los puntos del slider.
+ */
+const LARGO_COMPACTO = 170;
+const esCompacto = (slide: BannerSlide) => !slide.hero && (slide.compact || largo(slide.title) + largo(slide.text) > LARGO_COMPACTO);
+
+function claseCopy(slide: BannerSlide) {
+  if (slide.hero) {
+    return `${styles.copy} ${styles.copyHero}`;
+  }
+  return esCompacto(slide) ? `${styles.copy} ${styles.copyCompact}` : styles.copy;
+}
+
+const externo = (href: string) => (href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {});
+
 export function BannerSlider({ slides }: { slides: BannerSlide[] }) {
   const count = slides.length;
   const multi = count > 1;
@@ -219,24 +245,40 @@ export function BannerSlider({ slides }: { slides: BannerSlide[] }) {
             </>
           )}
 
-          <div key={`${slide.id}-copy`} className={slide.compact ? `${styles.copy} ${styles.copyCompact}` : styles.copy}>
+          <div key={`${slide.id}-copy`} className={claseCopy(slide)}>
             <div className={styles.stack}>
               {slide.eyebrow ? <p className={styles.eyebrow}>{slide.eyebrow}</p> : null}
               <PortableText value={slide.title} components={titleComponents} />
               <PortableText value={slide.text} components={textComponents} />
             </div>
-            <a
-              className={styles.button}
-              href={slide.buttonHref}
-              {...(slide.buttonHref.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              onClick={(event) => {
-                if (moved.current) {
-                  event.preventDefault();
-                }
-              }}
-            >
-              {slide.buttonLabel}
-            </a>
+            <div className={styles.buttons}>
+              <a
+                className={slide.hero ? `${styles.button} ${styles.buttonPrimary}` : styles.button}
+                href={slide.buttonHref}
+                {...externo(slide.buttonHref)}
+                onClick={(event) => {
+                  if (moved.current) {
+                    event.preventDefault();
+                  }
+                }}
+              >
+                {slide.buttonLabel}
+              </a>
+              {slide.secondaryButton ? (
+                <a
+                  className={styles.button}
+                  href={slide.secondaryButton.href}
+                  {...externo(slide.secondaryButton.href)}
+                  onClick={(event) => {
+                    if (moved.current) {
+                      event.preventDefault();
+                    }
+                  }}
+                >
+                  {slide.secondaryButton.label}
+                </a>
+              ) : null}
+            </div>
           </div>
 
           {multi ? (
@@ -253,13 +295,7 @@ export function BannerSlider({ slides }: { slides: BannerSlide[] }) {
                 />
               ))}
             </div>
-          ) : (
-            <div className={styles.dots} aria-hidden="true">
-              <span className={styles.dotActive} />
-              <span className={styles.dot} />
-              <span className={styles.dot} />
-            </div>
-          )}
+          ) : null}
         </div>
       </div>
     </section>

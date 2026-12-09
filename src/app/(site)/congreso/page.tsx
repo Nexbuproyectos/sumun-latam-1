@@ -6,7 +6,7 @@ import { RecursosSection } from "@/components/congreso/RecursosSection";
 import { PageTransition } from "@/components/motion/PageTransition";
 
 export const metadata: Metadata = {
-  title: "Hackeando la Ciudad 2026 | Sumun",
+  title: "Hackeando la Ciudad 2026 | Sumun Latam",
   description:
     "Gracias por ser parte de Hackeando la Ciudad 2026. Descarga tu certificado y los recursos del congreso.",
 };

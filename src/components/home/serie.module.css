@@ -2,8 +2,9 @@
 .section {
   position: relative;
   overflow: hidden;
-  padding: 150px 0 83px;
-  background: #fff;
+  padding: 148px 0 147px;
+  /* Home Diciembre (1190:4468): bloque oscuro. */
+  background: #004656;
 }
 
 /* Posiciones relativas a y = 4927 (tope de las tarjetas de episodios). */
@@ -39,7 +40,7 @@
 }
 
 .title {
-  color: #003d4c;
+  color: #fbfbfb;
   font-size: 48px;
   line-height: 49px;
 }
@@ -445,5 +446,57 @@
   .track,
   .episodio {
     transition: none;
+  }
+}
+
+/* Área táctil de al menos 24 px de alto sin mover el texto. */
+.epLink,
+.convLink {
+  padding: 6px 0;
+  margin: -6px 0;
+}
+
+/* Por debajo de 1280 px el texto de la tarjeta de Conversaciones va en flujo, anclado abajo:
+   con posiciones fijas, "Ver video" se montaba sobre la última línea del texto. */
+@media (max-width: 1280px) {
+  .conversaciones {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 16px;
+    box-sizing: border-box;
+    height: auto;
+    min-height: 520px;
+    padding: 200px 63px 40px;
+  }
+
+  .convTitle,
+  .convAutor,
+  .convText,
+  .convLink {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: auto;
+    max-width: 749px;
+  }
+
+  .convLink {
+    align-self: flex-start;
+  }
+}
+
+@media (max-width: 700px) {
+  .conversaciones {
+    gap: 12px;
+    min-height: 560px;
+    padding: 180px 24px 28px;
+  }
+
+  .convTitle,
+  .convAutor,
+  .convText,
+  .convLink {
+    width: auto;
   }
 }

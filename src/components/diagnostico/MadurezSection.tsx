@@ -69,7 +69,7 @@ export function MadurezSection() {
         </div>
 
         <a href={DIAGNOSTICO_URL} className={`btn ${styles.button}`}>
-          Descubre en qué estadio se encuentra tu institución y decide a donde quieres llevarla
+          Descubre en qué estadio se encuentra tu institución y decide a dónde quieres llevarla
         </a>
       </div>
     </section>

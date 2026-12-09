@@ -101,7 +101,7 @@ export function Footer() {
 
         <div className={styles.bottom}>
           <div className={styles.credits}>
-            <p>© 2025 Sumun. Todos los derechos reservados.</p>
+            <p>© {new Date().getFullYear()} Sumun. Todos los derechos reservados.</p>
             <ul className={styles.legal}>
               {legales.map((link) => (
                 <li key={link.label}>

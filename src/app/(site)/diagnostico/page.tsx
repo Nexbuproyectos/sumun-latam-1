@@ -15,7 +15,7 @@ import { PageTransition } from "@/components/motion/PageTransition";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
-  title: "Diagnóstico de madurez en IA | Sumun",
+  title: "Diagnóstico de madurez en IA | Sumun Latam",
   description:
     "Conozcan el nivel de madurez en inteligencia artificial de su institución y reciban un reporte personalizado con recomendaciones.",
 };
@@ -31,7 +31,7 @@ export default function Diagnostico() {
         <ReporteSection />
         <DiagVideoSection />
         <EvolucionCarousel />
-        <CompromisoSection buttonLabel="Conoce Sumun" buttonHref="/impacto-social" className={styles.compromiso} alto />
+        <CompromisoSection buttonHref="/impacto-social" className={styles.compromiso} alto />
       </main>
     </PageTransition>
   );

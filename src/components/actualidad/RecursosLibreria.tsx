@@ -181,7 +181,7 @@ export function RecursosLibreria() {
           <ul key={`${actual}-${resultados.length}`} className={styles.grid}>
             {visibles.map((recurso) => (
               <li key={recurso.id} className={styles.card}>
-                <div className={styles.foto}>
+                <div className={recurso.entera ? `${styles.foto} ${styles.fotoEntera}` : styles.foto}>
                   <img src={recurso.image} alt="" loading="lazy" decoding="async" />
                 </div>
                 <div className={styles.etiquetas}>

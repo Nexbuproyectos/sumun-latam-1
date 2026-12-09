@@ -4,7 +4,7 @@ import { RecursosLibreria } from "@/components/actualidad/RecursosLibreria";
 import { PageTransition } from "@/components/motion/PageTransition";
 
 export const metadata: Metadata = {
-  title: "Recursos | Sumun",
+  title: "Recursos | Sumun Latam",
   description:
     "Recursos gratuitos educativos: videos, guías, infografías e informes que acompañan a estudiantes, maestros y familias a ser su mejor versión.",
 };

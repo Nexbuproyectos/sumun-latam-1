@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 
 import styles from "./estudiantes.module.css";
@@ -27,9 +28,9 @@ type Estudiante = {
 const estudiantes: Estudiante[] = [
   {
     id: "hombre-1",
-    label: "Resultados",
-    title: "Resultados",
-    text: "Replanteamos la relación de los docentes con la tecnología, construimos, más que un entorno, una cultura completa y transformamos la manera en la que el maestro ve y activa el currículo. Más que resultados académicos, formamos personas que serán su mejor versión.",
+    label: "Docentes",
+    title: "Docentes",
+    text: "Replanteamos la relación de los docentes con la tecnología, construimos más que un entorno, una cultura completa, y transformamos la manera en la que el maestro ve y activa el currículo.",
     gris: { src: "/images/estudiantes/hombre-1-gris.png", width: 1024, height: 981 },
     color: { src: "/images/estudiantes/hombre-1-color.png", width: 4096, height: 3921 },
     photo: { top: -138, left: -108.24, width: 596.48, height: 571 },
@@ -37,9 +38,9 @@ const estudiantes: Estudiante[] = [
   },
   {
     id: "mujer",
-    label: "Resultados",
-    title: "Resultados",
-    text: "Transformamos la manera en la que se relacionan con el entorno, el currículo y la tecnología. Más que sólo buenas notas, formamos estudiantes para ser su mejor versión.",
+    label: "Estudiantes",
+    title: "Estudiantes",
+    text: "Transformamos la manera en la que se relacionan con el entorno, el currículo y la tecnología. Más que solo buenas notas, formamos estudiantes para ser su mejor versión.",
     gris: { src: "/images/estudiantes/mujer-gris.png", width: 635, height: 618 },
     color: { src: "/images/estudiantes/mujer-color.png", width: 635, height: 618 },
     photo: { top: 30, left: -17.54, width: 414.09, height: 403 },
@@ -49,7 +50,7 @@ const estudiantes: Estudiante[] = [
     id: "hombre-2",
     label: "Hábitos",
     title: "Hábitos",
-    text: "Reconocemos los hábitos positivos como parte de un todo, donde el estudiante los asume como una cultura propia y no como una respuesta a un impulso autoritario. Hábitos que llevan a resultados.",
+    text: "Reconocemos los hábitos positivos como parte de un todo, donde el estudiante los asume como una cultura propia. Hábitos que llevan a resultados.",
     gris: { src: "/images/estudiantes/hombre-2-gris.png", width: 471, height: 477 },
     color: { src: "/images/estudiantes/hombre-2-color.png", width: 471, height: 477 },
     photo: { top: -53, left: -50.44, width: 479.89, height: 486 },
@@ -67,20 +68,15 @@ export function EstudiantesSection() {
     <section className={styles.section} aria-labelledby="estudiantes-title">
       <div className={styles.stage}>
         <div className={styles.intro}>
-          {/* Título: el nombre de la campaña maestra permanente; el título anterior pasa a subtítulo. */}
           <h2 id="estudiantes-title" className={styles.title}>
-            Somos esa diferencia
+            Estudiantes que progresan, mejoran y se nivelan.
           </h2>
-          <p className={styles.subtitle}>Estudiantes que progresan, mejoran y se nivelan</p>
           <p className={styles.lead}>
             Visualizamos una educación que potencia los aprendizajes y mejora
-            los resultados, a partir de integración de la inteligencia
+            los resultados, a partir de la integración de la inteligencia
             artificial y los datos en el núcleo de su misión, permitiendo
             experiencias de aprendizaje adaptadas, relevantes y significativas.
           </p>
-          <a href="/identidad" className={styles.button}>
-            Conoce nuestro propósito
-          </a>
         </div>
 
         <ul
@@ -161,6 +157,16 @@ export function EstudiantesSection() {
             );
           })}
         </ul>
+
+        {/* Botones debajo de las tarjetas (Figma 1190:3878). */}
+        <div className={styles.botones}>
+          <Link href="/identidad" className={`${styles.button} ${styles.buttonPrimary}`}>
+            Conoce nuestro propósito
+          </Link>
+          <Link href="/identidad#equipo" className={`${styles.button} ${styles.buttonClaro}`}>
+            Conoce al equipo
+          </Link>
+        </div>
       </div>
     </section>
   );

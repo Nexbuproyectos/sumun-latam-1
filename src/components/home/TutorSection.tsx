@@ -1,12 +1,21 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 
 import styles from "./tutor.module.css";
 import { TUTOR_IA_DEMO_URL } from "@/components/tutor-ia/links";
 
-export function TutorSection() {
+const LEAD_DEFAULT =
+  "Nuestro Tutor IA ofrece un acompañamiento personalizado 24/7, evolucionando la educación con inteligencia artificial pedagógica que va más allá de respuestas simples. Fomenta el pensamiento crítico, la reflexión profunda y el autoaprendizaje, fortaleciendo el potencial de los estudiantes.";
+
+type TutorSectionProps = {
+  lead?: string;
+  /** Bloques extra que comparten el fondo de la sección (home). */
+  children?: ReactNode;
+};
+
+export function TutorSection({ lead = LEAD_DEFAULT, children }: TutorSectionProps = {}) {
   const sectionRef = useRef<HTMLElement>(null);
 
   // Respaldo para navegadores sin animaciones ligadas al scroll:
@@ -36,6 +45,7 @@ export function TutorSection() {
       ref={sectionRef}
       id="tutor-ia"
       className={styles.section}
+      data-extendida={children ? "" : undefined}
       aria-labelledby="tutor-title"
     >
       <div className={styles.stage}>
@@ -45,13 +55,7 @@ export function TutorSection() {
             Impulsando el aprendizaje{" "}
             <span className={styles.accent}>personalizado</span>
           </h2>
-          <p className={styles.lead}>
-            Nuestro Tutor IA ofrece un acompañamiento personalizado 24/7,
-            evolucionando la educación con inteligencia artificial pedagógica
-            que va más allá de respuestas simples. Fomenta el pensamiento crítico, la
-            reflexión profunda y el autoaprendizaje, fortaleciendo el potencial
-            de los estudiantes.
-          </p>
+          <p className={styles.lead}>{lead}</p>
         </div>
 
         <div className={styles.mockup}>
@@ -95,6 +99,7 @@ export function TutorSection() {
           />
         </div>
       </div>
+      {children}
     </section>
   );
 }

@@ -116,6 +116,7 @@ export function EquipoSection() {
 
   return (
     <section
+      id="equipo"
       ref={sectionRef}
       className={styles.section}
       aria-labelledby="equipo-title"

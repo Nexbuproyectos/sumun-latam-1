@@ -204,6 +204,14 @@
   transition: transform 0.5s ease;
 }
 
+.fotoEntera {
+  background: #fff;
+}
+
+.fotoEntera img {
+  object-fit: contain;
+}
+
 .card:hover .foto img {
   transform: scale(1.04);
 }

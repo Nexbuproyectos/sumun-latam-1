@@ -9,6 +9,7 @@ export const recursos: Recurso[] = [
     id: "mapa-del-futuro",
     title: "Mapa del Futuro",
     image: `${IMG}/mapa-del-futuro.webp`,
+    entera: true,
     para: ["Recursos exclusivos"],
     tipo: ["Infografía"],
     pilares: ["Cultura de Evolución"],

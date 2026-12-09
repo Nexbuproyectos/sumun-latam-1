@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 
 import styles from "./propuesta.module.css";
@@ -10,31 +11,36 @@ type Pilar = {
   eyebrow: string;
   title: string;
   text: React.ReactNode;
+  cta: { label: string; href: string };
   // Alto de la línea vertical cuando el pilar está inactivo (valores del diseño).
   lineHeight: number;
 };
 
+// Figma "Home Diciembre" (1190:2631): textos y botones según las notas del diseño.
 const pilares: Pilar[] = [
   {
-    id: "resultados",
-    eyebrow: "Inteligencia curricular",
-    title: "Resultados",
-    text: "No es solo cuestión de un aprendizaje por competencias, apostamos por empoderar al estudiante a través de la metacognición, autoconciencia y autonomía para un aprendizaje más profundo y responsable.",
-    lineHeight: 285,
+    id: "habitos",
+    eyebrow: "Cultura",
+    title: "Hábitos",
+    text: "Rituales y herramientas para un compromiso de crecimiento. Hábitos positivos que el estudiante asume como una cultura propia y no como respuesta a un impulso autoritario. Hábitos que llevan a resultados.",
+    cta: { label: "Conoce Cultura de la evolución", href: "/cultura-de-la-evolucion" },
+    lineHeight: 267,
   },
   {
     id: "data",
     eyebrow: "Menos pantallas, más tecnología",
     title: "Data",
-    text: "Hackemos las formas de relacionarnos con la tecnología. Nuestros directores y docentes tienen acceso a algo más que simples datos del desempeño de los estudiantes: tienen como aliado a un sistema de seguimiento de intereses y habilidades que usa la tecnología desde un lado más humano.",
+    text: "Monitoreo sin dependencia del dispositivo. Directores y docentes tienen como aliado un sistema de seguimiento de intereses y habilidades que usa la tecnología desde un lado más humano.",
+    cta: { label: "Conoce Menos pantallas, más tecnología", href: "/menos-pantallas-mas-tecnologia" },
     lineHeight: 267,
   },
   {
-    id: "habitos",
-    eyebrow: "Cultura de la evolución",
-    title: "Hábitos",
-    text: "Reconocemos los hábitos positivos como parte de un todo, donde el estudiante los asume como una cultura propia y no como una respuesta a un impulso autoritario. Hábitos que llevan a resultados.",
-    lineHeight: 267,
+    id: "resultados",
+    eyebrow: "Inteligencia curricular",
+    title: "Resultados",
+    text: "Arquitectura del aprendizaje donde nada es aleatorio. No es solo cuestión de un aprendizaje por competencias: apostamos por empoderar al estudiante a través de la metacognición, la autoconciencia y la autonomía.",
+    cta: { label: "Conoce Inteligencia curricular", href: "/inteligencia-curricular" },
+    lineHeight: 285,
   },
 ];
 
@@ -46,13 +52,13 @@ export function PropuestaSection() {
       <div className={styles.stage}>
         <div className={styles.intro}>
           <h2 id="propuesta-title" className={styles.title}>
-            Una propuesta disruptiva impulsada por IA y datos en tiempo real
+            Piel de papel y corazón digital.
           </h2>
           <p className={styles.lead}>
-            Ofrecemos una experiencia personalizada y adaptada a las necesidades
-            de cada estudiante y lograr aprendizajes más profundos, medibles y
-            relevantes, que fortalece la cultura institucional y optimiza el
-            currículo.
+            Sumun es el ecosistema educativo que impulsa la evolución del
+            aprendizaje con conciencia. Por fuera, el texto impreso que
+            estudiantes y docentes conocen. Por dentro, datos e inteligencia
+            artificial que personalizan la trayectoria de cada estudiante.
           </p>
         </div>
 
@@ -83,15 +89,18 @@ export function PropuestaSection() {
                     <span className={styles.eyebrow}>{pilar.eyebrow}</span>
                     <span className={styles.pilarTitle}>{pilar.title}</span>
                   </button>
-                  <p
+                  <div
                     id={`pilar-${pilar.id}-panel`}
                     role="tabpanel"
                     aria-labelledby={`pilar-${pilar.id}`}
                     hidden={!isActive}
-                    className={styles.pilarText}
+                    className={styles.pilarPanel}
                   >
-                    {pilar.text}
-                  </p>
+                    <p className={styles.pilarText}>{pilar.text}</p>
+                    <Link href={pilar.cta.href} className={styles.pilarCta}>
+                      {pilar.cta.label}
+                    </Link>
+                  </div>
                 </div>
               </div>
             );

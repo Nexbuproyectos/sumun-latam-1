@@ -244,8 +244,9 @@
     width: calc(50% - 6px);
   }
 
+  /* Que la cinta quede en el borde de la sección: con -300px caía entera sobre el título de Novedades. */
   .decorBottom {
     top: auto;
-    bottom: -300px;
+    bottom: -40px;
   }
 }

@@ -1,0 +1,426 @@
+/* "Para quién es Sumun" (Figma 1190:3635): bloque de 1191px con título, tarjeta de 584 × 657 y lista de 430px. */
+.section {
+  position: relative;
+  z-index: 1;
+  background: #fff;
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  gap: 43px;
+  max-width: 1191px;
+  margin: 0 auto;
+  padding: 89px 16px 182px;
+  box-sizing: content-box;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0;
+  color: #f15a2e;
+  font-family: var(--font-figtree), sans-serif;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.title {
+  width: 812px;
+  max-width: 100%;
+  margin: 0;
+  color: #003d4c;
+  font-family: var(--font-figtree), sans-serif;
+  font-size: 50px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.fila {
+  display: flex;
+  gap: 92px;
+  align-items: center;
+}
+
+/* ---------- Tarjeta ---------- */
+
+.tarjetas {
+  position: relative;
+  flex-shrink: 0;
+  width: 584px;
+  height: 657px;
+}
+
+.tarjeta {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 60px;
+  background: #d8d8d8;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.5s ease,
+    visibility 0s linear 0.5s;
+}
+
+.tarjetaVisible {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.5s ease;
+}
+
+.foto {
+  position: absolute;
+  overflow: hidden;
+  background: #d9d9d9;
+}
+
+.foto img {
+  position: absolute;
+  max-width: none;
+}
+
+/* Familias: en el diseño la foto está girada 180° y espejada en vertical, o sea espejada en horizontal. */
+.fotoEspejada {
+  transform: scaleX(-1);
+}
+
+/* Velo claro que funde los bordes de la foto (gradiente radial de Figma, centro en 293.5 × 328.5). */
+.velo {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(421.9px 472.2px at 50% 50%, rgba(217, 217, 217, 0) 40%, #fbfbfb 90%);
+  backdrop-filter: blur(2px);
+}
+
+.svg {
+  position: absolute;
+  max-width: none;
+}
+
+.burbujaTexto {
+  position: absolute;
+  margin: 0;
+  color: #003d4c;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 18.304px;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.destacado {
+  color: #0095cd;
+  font-weight: 800;
+}
+
+/* Brillo celeste y naranja detrás de la píldora "Analizando" (Sombra, 1190:3756). */
+.brillo {
+  position: absolute;
+  height: 67px;
+  border-radius: 50px;
+  background: linear-gradient(90deg, #00a3ff 0%, #6fd8ff 45%, #ff6f00 100%);
+  filter: blur(11.7px);
+  opacity: 0.85;
+}
+
+.reporte {
+  position: absolute;
+  top: 347px;
+  left: 86px;
+  display: flex;
+  flex-direction: column;
+  gap: 14.836px;
+  width: 258px;
+  color: #003d4c;
+  font-family: var(--font-manrope), sans-serif;
+}
+
+.reporteNombre,
+.reporteTexto {
+  margin: 0;
+  text-box: trim-both cap alphabetic;
+}
+
+.reporteNombre {
+  font-size: 17.546px;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.reporteTexto {
+  font-size: 15.682px;
+  font-weight: 600;
+  line-height: 20.163px;
+}
+
+.reporteTexto b {
+  color: #0095cd;
+  font-weight: 700;
+}
+
+.avatar {
+  position: absolute;
+  top: 271px;
+  left: 10px;
+  overflow: hidden;
+  width: 89px;
+  height: 89px;
+  border: 0.618px solid rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.avatarFoto {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  overflow: hidden;
+  width: 79.632px;
+  height: 79.632px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.avatarFoto img {
+  position: absolute;
+  top: -5.43%;
+  left: -69.14%;
+  width: 246.72%;
+  max-width: none;
+  height: 164.56%;
+}
+
+/* Íconos en círculos de vidrio (Iconos, 1190:3762 y similares). */
+.circulo {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  box-sizing: border-box;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: linear-gradient(
+    196.6deg,
+    rgba(255, 235, 225, 0.026) 2.63%,
+    rgba(239, 221, 212, 0.026) 42.97%,
+    rgba(169, 209, 223, 0.067) 79.57%,
+    rgba(87, 196, 236, 0.114) 79.59%,
+    rgba(255, 255, 255, 0.2) 95.59%
+  );
+  box-shadow:
+    36px 36px 117px 0 rgba(158, 158, 158, 0.22),
+    inset 15px 30px 30px 0 rgba(233, 233, 233, 0.25);
+}
+
+.circulo img {
+  max-width: none;
+}
+
+.brilloInterno {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow:
+    inset 5px 10px 10px 0 rgba(233, 233, 233, 0.25),
+    inset -6px -8px 10px 0 rgba(248, 248, 248, 0.25);
+  pointer-events: none;
+}
+
+/* ---------- Lista ---------- */
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: 52px;
+  width: 430px;
+  max-width: 100%;
+  margin: 0;
+  padding: 8px 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.cabecera {
+  display: flex;
+  gap: 15px;
+  align-items: flex-start;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #696969;
+  font-family: var(--font-manrope), sans-serif;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.cabecera:hover {
+  color: #003d4c;
+}
+
+.itemAbierto .cabecera {
+  color: #0095cd;
+  cursor: default;
+}
+
+/* Flecha "arrow-down-left" girada 180° (apunta arriba a la derecha); solo en el actor abierto. */
+.flecha {
+  display: none;
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  transform: rotate(180deg);
+}
+
+.itemAbierto .flecha {
+  display: block;
+}
+
+.cabeceraTexto {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.nombre {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.resumen {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.itemAbierto .resumen {
+  font-weight: 600;
+}
+
+.panel {
+  padding: 0 71px;
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 50.85px;
+  padding: 0 22.16px;
+  border-radius: 92.32px;
+  background: #003d4c;
+  color: #fff;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 16.62px;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+  transition: background-color 0.2s ease;
+}
+
+.boton:hover {
+  background: #0083af;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1240px) {
+  .fila {
+    gap: 48px;
+  }
+
+  .tarjetas {
+    zoom: 0.85;
+  }
+}
+
+@media (max-width: 1100px) {
+  .stage {
+    padding: 80px 16px 96px;
+  }
+
+  .title {
+    font-size: 40px;
+  }
+
+  .fila {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .tarjetas {
+    zoom: 1;
+  }
+
+  .lista {
+    width: 584px;
+    gap: 32px;
+  }
+}
+
+@media (max-width: 660px) {
+  .eyebrow {
+    font-size: 22px;
+  }
+
+  .title {
+    font-size: 32px;
+    line-height: 1.1;
+  }
+
+  .tarjetas {
+    zoom: 0.6;
+  }
+
+  .flecha {
+    width: 44px;
+    height: 44px;
+  }
+
+  .nombre {
+    font-size: 21px;
+  }
+
+  .resumen {
+    font-size: 17px;
+  }
+
+  .panel {
+    padding: 0 0 0 59px;
+  }
+}
+
+@media (max-width: 380px) {
+  .tarjetas {
+    zoom: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tarjeta,
+  .tarjetaVisible {
+    transition: none;
+  }
+}

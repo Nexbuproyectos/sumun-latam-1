@@ -10,6 +10,11 @@
   );
 }
 
+/* Home Diciembre (1190:2823): la sección se alarga con los bloques extra. */
+.section[data-extendida] {
+  background: linear-gradient(108.87deg, #fff 0%, #fff5f0 30%, #ffe5d4 70%, #ffdcc4 100%);
+}
+
 /* Lienzo del frame de Figma (1448 × 991). */
 .stage {
   position: relative;
@@ -185,7 +190,8 @@
     animation-timing-function: linear;
     animation-fill-mode: both;
     animation-timeline: --tutor;
-    animation-range: entry 25% cover 50%;
+    /* Terminan de abrirse cuando la sección va por el 30%: con 50% el título seguía tapado mientras se leía. */
+    animation-range: entry 0% cover 30%;
   }
 
   .formaIzq {

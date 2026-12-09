@@ -4,9 +4,12 @@
   padding-bottom: 39px;
 }
 
-/* El título es más largo que en las otras páginas: más ancho para que entre en dos líneas. */
-.habilidades h2 {
-  width: 940px;
+/* El título es más largo que en las otras páginas: más ancho para que entre en dos líneas.
+   Solo en escritorio: en móvil el ancho fijo lo cortaba a los costados. */
+@media (min-width: 1101px) {
+  .habilidades h2 {
+    width: 940px;
+  }
 }
 
 @media (max-width: 1100px) {

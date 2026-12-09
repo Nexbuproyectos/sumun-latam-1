@@ -139,6 +139,8 @@
   flex-direction: column;
   gap: 33px;
   align-items: center;
+  /* Sin esto el título (672px) lo ensanchaba y en móvil se cortaba a los costados. */
+  max-width: 100%;
   min-height: 191px;
   color: #003d4c;
   text-align: center;

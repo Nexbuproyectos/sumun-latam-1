@@ -285,3 +285,9 @@
     transition: none;
   }
 }
+
+/* Área táctil de al menos 24 px de alto sin mover el texto. */
+.link {
+  padding-block: 6px;
+  margin-block: -6px;
+}

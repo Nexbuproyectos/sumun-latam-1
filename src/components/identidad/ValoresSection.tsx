@@ -71,9 +71,9 @@ export function ValoresSection() {
           {/* Burbujas del chat (reemplazan union0/1/2.svg), detrás de sus textos. */}
           <span className={`${styles.burbuja} ${styles.burbujaMensaje}`} />
           <div className={styles.mensaje}>
-            <strong>Prof. Andres Cardillo</strong>
+            <strong>Prof. Andrés Cardillo</strong>
             <p>
-              Te envio un <b>nuevo reporte</b> de rendimiento escolar de Juan
+              Te envío un <b>nuevo reporte</b> de rendimiento escolar de Juan
               Pablo
             </p>
           </div>

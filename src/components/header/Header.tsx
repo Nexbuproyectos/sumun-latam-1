@@ -67,7 +67,14 @@ const navItems: NavItem[] = [
       },
     },
   },
-  { label: "Diagnóstico IA", href: "/diagnostico" },
+  {
+    label: "Diagnóstico IA",
+    href: "/diagnostico",
+    items: [
+      { label: "Diagnóstico IA", href: "/diagnostico", description: "Mide la madurez en IA de tu colegio" },
+      { label: "Masterclass", href: "/masterclass", description: "Cómo incorporar IA en educación" },
+    ],
+  },
 ];
 
 const isInternal = (href: string) => href.startsWith("/");

@@ -10,7 +10,7 @@ import { PageTransition } from "@/components/motion/PageTransition";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
-  title: "Masterclass: Cómo incorporar IA en educación | Sumun",
+  title: "Masterclass: Cómo incorporar IA en educación | Sumun Latam",
   description:
     "Masterclass gratuita con Cristóbal Cobo sobre cómo incorporar IA en educación y cómo usar el diagnóstico de madurez en IA.",
 };
@@ -24,7 +24,7 @@ export default function Masterclass() {
         <McHero />
         <VideoSection />
         <PasosSection />
-        <CompromisoSection buttonLabel="Conoce Sumun" buttonHref="/impacto-social" className={styles.compromiso} alto />
+        <CompromisoSection buttonHref="/impacto-social" className={styles.compromiso} alto />
       </main>
     </PageTransition>
   );

@@ -9,9 +9,8 @@
 .stage {
   position: relative;
   max-width: 1439px;
-  min-height: 989px;
   margin: 0 auto;
-  padding: 208px 0 0;
+  padding: 191px 0 0;
 }
 
 .intro {
@@ -22,7 +21,7 @@
 }
 
 .title {
-  width: 554.5px;
+  width: 406px;
   max-width: 100%;
   margin: 0;
   color: #fff;
@@ -34,7 +33,7 @@
 }
 
 .lead {
-  width: 467px;
+  width: 558px;
   max-width: 100%;
   margin: 0;
   color: #fff;
@@ -50,8 +49,10 @@
   display: flex;
   gap: 70px;
   align-items: flex-start;
-  margin: 82px 0 0 9.1%;
+  margin: 99px 0 0 9.1%;
   width: min(1202px, 83.53%);
+  /* Reserva el alto del pilar más largo (Resultados): al cambiar de pestaña la ola no salta. */
+  min-height: 372px;
 }
 
 .pilar,
@@ -86,7 +87,11 @@
   transform: translateX(-50%);
 }
 
+/* La línea activa acompaña al texto hasta el link (Resultados es más largo que el diseño). */
 .pilarActive .line {
+  align-self: stretch;
+  height: auto !important;
+  min-height: 307px;
   opacity: 0.9;
 }
 
@@ -155,6 +160,43 @@
   line-height: 36.27px;
 }
 
+.pilarPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  align-items: flex-start;
+}
+
+.pilarPanel[hidden] {
+  display: none;
+}
+
+/* "Botón: Conoce …" de las notas del diseño: link de texto para no alargar el pilar más allá de su línea. */
+.pilarCta {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  color: #89d5f1;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+  animation: fade 0.35s ease;
+}
+
+.pilarCta::after {
+  content: "→";
+  transition: transform 0.2s ease;
+}
+
+.pilarCta:hover {
+  color: #fefefe;
+}
+
+.pilarCta:hover::after {
+  transform: translateX(4px);
+}
+
 .pilarText {
   width: 350px;
   max-width: 100%;
@@ -167,9 +209,12 @@
   animation: fade 0.35s ease;
 }
 
+/* La ola va en el flujo, debajo de los pilares: así nunca tapa el texto del pilar activo,
+   aunque sea más largo o la columna más angosta. El margen inferior negativo recorta la ola
+   (alto 70.34% del ancho) dejando visibles ~424 px, como el frame de Figma. */
 .ola {
-  position: absolute;
-  top: 565px;
+  position: relative;
+  margin: -125px 0 calc(424px - 70.34%);
   left: -25.4%;
   z-index: 2;
   width: 168.76%;
@@ -230,6 +275,11 @@
     align-self: stretch;
   }
 
+  .pilares,
+  .pilarActive .line {
+    min-height: 0;
+  }
+
   .pilarBody,
   .pilarActive .pilarBody {
     width: 100%;
@@ -256,4 +306,10 @@
     transition: none;
     animation: none;
   }
+}
+
+/* Área táctil de al menos 24 px de alto sin mover el texto. */
+.pilarCta {
+  padding: 6px 0;
+  margin: -6px 0;
 }

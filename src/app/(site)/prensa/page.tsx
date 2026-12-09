@@ -6,7 +6,7 @@ import { PrensaGrid } from "@/components/actualidad/PrensaGrid";
 import { PageTransition } from "@/components/motion/PageTransition";
 
 export const metadata: Metadata = {
-  title: "Prensa | Sumun",
+  title: "Prensa | Sumun Latam",
   description: "Novedades, participaciones y menciones de Sumun en medios y eventos.",
 };
 

@@ -104,7 +104,7 @@ export function CurricularMockup() {
     <div className={styles.curricular} aria-hidden="true">
       <div className={styles.icPhone} />
       <div className={styles.icNotch} />
-      <p className={styles.icName}>Jazmín Gonzaléz</p>
+      <p className={styles.icName}>Jazmín González</p>
       <p className={styles.icId}>ID 531-345</p>
       <div className={styles.icFadeTop} />
 

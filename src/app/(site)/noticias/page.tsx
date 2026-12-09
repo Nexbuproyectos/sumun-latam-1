@@ -6,7 +6,7 @@ import { NoticiasGrid } from "@/components/actualidad/NoticiasGrid";
 import { PageTransition } from "@/components/motion/PageTransition";
 
 export const metadata: Metadata = {
-  title: "Noticias | Sumun",
+  title: "Noticias | Sumun Latam",
   description: "Las últimas novedades, proyectos y avances de Sumun en educación y tecnología.",
 };
 

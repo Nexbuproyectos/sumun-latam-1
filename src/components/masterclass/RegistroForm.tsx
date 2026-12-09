@@ -87,7 +87,7 @@ export function RegistroForm() {
       ) : (
         <form className={styles.form} noValidate onSubmit={onSubmit}>
           <div className={styles.header}>
-            <h2 className={styles.titulo}>Únete a la master class</h2>
+            <h2 className={styles.titulo}>Únete a la Masterclass</h2>
             <p className={styles.bajada}>
               Completa tus datos para reservar tu lugar y acceder al diagnóstico IA.
             </p>
@@ -182,7 +182,7 @@ export function RegistroForm() {
 function Fecha() {
   return (
     <div className={styles.fecha}>
-      <p className={styles.fechaTitulo}>Masterclass gratuita · Cupos limitado</p>
+      <p className={styles.fechaTitulo}>Masterclass gratuita · Cupos limitados</p>
       <p className={styles.fechaDetalle}>
         <img loading="lazy" decoding="async" src="/images/masterclass/calendario.svg" alt="" width={14} height={14} />
         4 de noviembre · 5:00 p. m. · Colombia

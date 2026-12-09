@@ -15,6 +15,8 @@ export type Recurso = {
   href?: string;
   cta?: string;
   video?: string;
+  // Imagen con texto y márgenes blancos: se muestra entera en vez de recortada.
+  entera?: boolean;
 };
 
 export type Nota = {

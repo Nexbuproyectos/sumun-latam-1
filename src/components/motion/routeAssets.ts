@@ -117,7 +117,10 @@ export function prefetchFontFiles() {
       }
       const range = rule.style.getPropertyValue("unicode-range").toUpperCase().replace(/\s/g, "");
       const latino = range === "" || range.startsWith("U+0-FF") || range.startsWith("U+??") || range.startsWith("U+0000-00FF");
-      const url = rule.style.getPropertyValue("src").match(/url\(["']?([^"')]+)["']?\)/)?.[1];
+      const relativa = rule.style.getPropertyValue("src").match(/url\(["']?([^"')]+)["']?\)/)?.[1];
+      // La url del @font-face es relativa a la hoja de estilos (../media/...), no a la página: sin resolverla
+      // se pedía /media/... y daba 404 en todas las páginas.
+      const url = relativa ? new URL(relativa, sheet.href ?? window.location.href).href : undefined;
       if (!latino || !url || fonts.has(url)) {
         continue;
       }

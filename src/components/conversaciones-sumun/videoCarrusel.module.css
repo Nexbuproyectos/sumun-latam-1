@@ -372,3 +372,8 @@
     display: none;
   }
 }
+
+/* Episodios "Próximamente": sin video todavía, la tarjeta no es clickeable. */
+div.miniatura {
+  cursor: default;
+}

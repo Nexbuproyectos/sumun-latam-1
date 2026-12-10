@@ -16,7 +16,7 @@ export default function Noticias() {
     <PageTransition>
       <main className="relative flex-1 overflow-x-clip bg-fondo">
         <Destacadas notas={noticiasDestacadas} titulo="Noticias" />
-        <NoticiasGrid notas={noticias} />
+        <NoticiasGrid notas={noticias} destacadas={noticiasDestacadas} />
       </main>
     </PageTransition>
   );

@@ -1,10 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import styles from "./heroCarrusel.module.css";
 
-const SITIO = "https://sumunlatam.com";
+const NOTA = "/conversaciones-sumun";
 
 type SlideVideo = {
   id: string;
@@ -25,7 +26,7 @@ const slides: SlideVideo[] = [
     title: "Ideas que impulsan la evolución educativa",
     text: "Conversaciones Sumun es un espacio de diálogo con quienes desafían las certezas, cuestionan las modas y aportan nuevas perspectivas para comprender la educación e impulsar su evolución.",
     cta: "Ver especial",
-    href: `${SITIO}/ideas-que-impulsan-la-evolucion-educativa/`,
+    href: `${NOTA}/ideas-que-impulsan-la-evolucion-educativa`,
     video: "/videos/conversaciones/ideas.mp4",
     videoMovil: "/videos/conversaciones/ideas.mp4",
   },
@@ -36,7 +37,7 @@ const slides: SlideVideo[] = [
     subtitle: "¿Cómo encontrar el equilibrio?",
     text: "En esta edición de Sumun Talks, vivimos una conversación única y transgeneracional entre Cristóbal Cobo, experto en tecnología educativa, Johana Hernandez, madre y representante de familias, y Josué Arias, un joven divulgador ambiental de 12 años que nos sorprende con su visión sobre valores, errores y aprendizaje.",
     cta: "Ver Sumun Talks",
-    href: `${SITIO}/sumun-talks-padres-hijos-e-inteligencia-artificial-como-encontrar-el-equilibrio/`,
+    href: `${NOTA}/sumun-talks-padres-hijos-e-inteligencia-artificial-como-encontrar-el-equilibrio`,
     video: "/videos/conversaciones/padres-hijos-ia.mp4",
     videoMovil: "/videos/conversaciones/padres-hijos-ia-movil.mp4",
   },
@@ -46,7 +47,7 @@ const slides: SlideVideo[] = [
     title: "El rol del maestro en la personalización del aprendizaje",
     text: "¿Cómo transformar la educación en la era de la inteligencia artificial? En esta edición de Sumun Talks, Cristóbal Cobo, experto en tecnología educativa, conversa sobre los retos y oportunidades que enfrentan las escuelas y los maestros frente a la innovación digital.",
     cta: "Ver Sumun Talks",
-    href: `${SITIO}/sumun-talks-el-rol-del-maestro-en-la-personalizacion-del-aprendizaje-cristobal-cobo/`,
+    href: `${NOTA}/sumun-talks-el-rol-del-maestro-en-la-personalizacion-del-aprendizaje-cristobal-cobo`,
     video: "/videos/conversaciones/rol-del-maestro.mp4",
     videoMovil: "/videos/conversaciones/rol-del-maestro-movil.mp4",
   },
@@ -156,10 +157,10 @@ export function HeroCarrusel({ portada }: Props) {
               <h2 className={styles.title}>{slide.title}</h2>
               {slide.subtitle ? <p className={styles.subtitle}>{slide.subtitle}</p> : null}
               <p className={styles.text}>{slide.text}</p>
-              <a className={styles.cta} href={slide.href} target="_blank" rel="noopener noreferrer">
+              <Link className={styles.cta} href={slide.href}>
                 {slide.cta}
                 <span aria-hidden="true">→</span>
-              </a>
+              </Link>
             </div>
           </div>
         );

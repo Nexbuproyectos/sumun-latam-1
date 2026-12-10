@@ -214,6 +214,57 @@
   transform: translateX(4px);
 }
 
+/* Buscador de Noticias y Prensa: mismo estilo que el de Recursos. */
+.buscador {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.busqueda {
+  display: flex;
+  flex: 0 1 520px;
+  gap: 14px;
+  align-items: center;
+  height: 58px;
+  padding: 0 24px;
+  border-radius: 40px;
+  background: #fff;
+  color: #8a9a9e;
+  box-shadow: 0 10px 30px -18px rgba(0, 61, 76, 0.35);
+}
+
+.busqueda input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: #003d4c;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 16px;
+}
+
+.busqueda:focus-within {
+  outline: 2px solid #89d5f1;
+}
+
+.resultados {
+  margin: 0;
+  color: #5f6b6e;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 14px;
+}
+
+.vacio {
+  padding: 40px 0 60px;
+  color: #5f6b6e;
+  font-family: var(--font-manrope), sans-serif;
+  text-align: center;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .gridNueva {
     animation: none;

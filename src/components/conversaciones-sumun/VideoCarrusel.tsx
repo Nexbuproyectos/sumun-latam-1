@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 import styles from "./videoCarrusel.module.css";
@@ -10,7 +11,7 @@ type Props = {
   className?: string;
 };
 
-// Carrusel de tarjetas con flechas: los videos de YouTube se abren en un modal y las notas en el sitio publicado.
+// Carrusel de tarjetas con flechas: los videos de YouTube se abren en un modal y las notas en su página.
 export function VideoCarrusel({ tarjetas, className }: Props) {
   const pista = useRef<HTMLUListElement>(null);
   const dialogo = useRef<HTMLDialogElement>(null);
@@ -71,13 +72,21 @@ export function VideoCarrusel({ tarjetas, className }: Props) {
           const contenido = (
             <>
               <img src={tarjeta.image} alt="" width={960} height={540} loading="lazy" decoding="async" />
-              {tarjeta.episodio ? <span className={styles.pildora}>Episodio completo</span> : null}
-              <span className={tarjeta.youtube ? styles.play : `${styles.play} ${styles.playVidrio}`} aria-hidden="true" />
+              {tarjeta.proximamente ? (
+                <span className={styles.pildora}>Próximamente</span>
+              ) : tarjeta.episodio ? (
+                <span className={styles.pildora}>Episodio completo</span>
+              ) : null}
+              {tarjeta.proximamente ? null : (
+                <span className={tarjeta.youtube ? styles.play : `${styles.play} ${styles.playVidrio}`} aria-hidden="true" />
+              )}
             </>
           );
           return (
             <li key={tarjeta.id} className={styles.card}>
-              {tarjeta.youtube ? (
+              {tarjeta.proximamente ? (
+                <div className={styles.miniatura}>{contenido}</div>
+              ) : tarjeta.youtube ? (
                 <button
                   type="button"
                   className={styles.miniatura}
@@ -87,15 +96,9 @@ export function VideoCarrusel({ tarjetas, className }: Props) {
                   {contenido}
                 </button>
               ) : (
-                <a
-                  className={styles.miniatura}
-                  href={tarjeta.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Ver: ${tarjeta.title}`}
-                >
+                <Link className={styles.miniatura} href={tarjeta.href ?? "/conversaciones-sumun"} aria-label={`Ver: ${tarjeta.title}`}>
                   {contenido}
-                </a>
+                </Link>
               )}
               {tarjeta.episodio ? <p className={styles.episodio}>{tarjeta.episodio}</p> : null}
               <h3 className={styles.cardTitle}>{tarjeta.title}</h3>

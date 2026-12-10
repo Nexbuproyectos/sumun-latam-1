@@ -16,7 +16,7 @@ export default function Prensa() {
     <PageTransition>
       <main className="relative flex-1 overflow-x-clip bg-fondo">
         <Destacadas notas={prensaDestacadas} titulo="Prensa" />
-        <PrensaGrid notas={prensa} />
+        <PrensaGrid notas={prensa} destacadas={prensaDestacadas} />
       </main>
     </PageTransition>
   );

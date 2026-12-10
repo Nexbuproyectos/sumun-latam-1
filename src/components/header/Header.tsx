@@ -119,6 +119,10 @@ const PREFETCH_ROUTES = Array.from(
 );
 
 function isActive(item: NavItem, pathname: string) {
+  // Las notas (/conversaciones-sumun/[slug]) marcan su sección.
+  if (pathname.startsWith(`${item.href}/`)) {
+    return true;
+  }
   return item.items ? subItems(item).some((sub) => sub.href === pathname) : item.href === pathname;
 }
 

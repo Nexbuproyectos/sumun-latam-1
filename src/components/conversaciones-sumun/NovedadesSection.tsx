@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useRef } from "react";
 
 import { Avatar } from "./Avatar";
@@ -14,12 +15,12 @@ type Nota = {
   text: string;
   authors: string[];
   byline: string;
-  // Fecha de publicación y nota completa en sumunlatam.com.
+  // Fecha de publicación y página de la nota completa.
   date: string;
   href: string;
 };
 
-const SITIO = "https://sumunlatam.com";
+const NOTA = "/conversaciones-sumun";
 
 const destacada: Nota = {
   image: {
@@ -34,7 +35,7 @@ const destacada: Nota = {
   authors: ["Gregorio Luri", "Ernesto Núñez"],
   byline: "Gregorio Luri | Ernesto Núñez",
   date: "21 ene 2026",
-  href: `${SITIO}/la-cultura-como-suelo-del-aprendizaje/`,
+  href: `${NOTA}/la-cultura-como-suelo-del-aprendizaje`,
 };
 
 const notas: Nota[] = [
@@ -48,7 +49,7 @@ const notas: Nota[] = [
     tag: "Inteligencia curricular",
     title: "Conectar, pensar y educar en tiempos complejos",
     date: "6 ago 2025",
-    href: `${SITIO}/conectar-pensar-y-educar-en-tiempos-complejos/`,
+    href: `${NOTA}/conectar-pensar-y-educar-en-tiempos-complejos`,
     text: "En un entorno global marcado por la incertidumbre y el cambio acelerado, la educación debe preparar a estudiantes capaces de pensar críticamente, actuar con autonomía y adaptarse con sentido. Esta propuesta invita a repensar el rol de la escuela como guía en medio de la complejidad contemporánea.",
     authors: ["Renato Opertti"],
     byline: "Renato Opertti",
@@ -63,7 +64,7 @@ const notas: Nota[] = [
     tag: "Inteligencia curricular",
     title: "Educación Glocal: entre lo local y lo global",
     date: "4 ago 2025",
-    href: `${SITIO}/educacion-global-entre-lo-local-y-lo-global/`,
+    href: `${NOTA}/educacion-global-entre-lo-local-y-lo-global`,
     text: "Frente a un mundo hiperconectado, surge el desafío de educar personas con mirada global pero firmemente ancladas en sus contextos. Este enfoque glocal propone una educación que integra lo tecnológico con lo cultural, y que potencia identidades sólidas en diálogo con el mundo.",
     authors: ["Renato Opertti"],
     byline: "Renato Opertti",
@@ -124,9 +125,9 @@ export function NovedadesSection() {
               <div className={styles.textos}>
                 <span className={styles.tag}>{destacada.tag}</span>
                 <h3 className={styles.notaTitle}>
-                  <a className={styles.notaLink} href={destacada.href}>
+                  <Link className={styles.notaLink} href={destacada.href}>
                     {destacada.title}
-                  </a>
+                  </Link>
                 </h3>
                 <p className={styles.notaText}>{destacada.text}</p>
               </div>
@@ -144,9 +145,9 @@ export function NovedadesSection() {
                   <div className={styles.textos}>
                     <span className={`${styles.tag} ${styles.tagChico}`}>{nota.tag}</span>
                     <h3 className={styles.notaTitleChico}>
-                      <a className={styles.notaLink} href={nota.href}>
+                      <Link className={styles.notaLink} href={nota.href}>
                         {nota.title}
-                      </a>
+                      </Link>
                     </h3>
                     <p className={styles.notaTextChico}>{nota.text}</p>
                   </div>

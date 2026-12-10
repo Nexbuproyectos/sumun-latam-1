@@ -1,6 +1,7 @@
 // Tarjetas de los carruseles de sumunlatam.com/conversaciones-sumun (sección "Novedades" con filtros y "Ideas").
 
-const SITIO = "https://sumunlatam.com";
+// Las notas ahora viven en este sitio: /conversaciones-sumun/[slug] (antes llevaban a sumunlatam.com).
+const NOTA = "/conversaciones-sumun";
 const IMG = "/images/conversaciones-sumun";
 
 export type Tarjeta = {
@@ -11,16 +12,18 @@ export type Tarjeta = {
   etiqueta: string;
   // Antetítulo naranja y píldora "Episodio completo" (episodios de Gregorio Luri).
   episodio?: string;
-  // Con youtube la tarjeta abre el video en un modal; si no, lleva a la nota del sitio publicado.
+  // Con youtube la tarjeta abre el video en un modal; si no, lleva a la página de la nota.
   youtube?: string;
   href?: string;
+  // Episodio anunciado sin video todavía: píldora "Próximamente" y tarjeta sin enlace.
+  proximamente?: boolean;
 };
 
-const MENOS = "Menos Pantallas, Más Tecnología";
-const CURRICULAR = "Inteligencia curricular";
-const CULTURA = "Cultura de Evolución";
-const TALKS = "SUMUN Talks";
-const IDEAS = "Ideas que impulsan la evolución educativa";
+export const MENOS = "Menos Pantallas, Más Tecnología";
+export const CURRICULAR = "Inteligencia curricular";
+export const CULTURA = "Cultura de Evolución";
+export const TALKS = "SUMUN Talks";
+export const IDEAS = "Ideas que impulsan la evolución educativa";
 
 const episodio1: Tarjeta = {
   id: "episodio-1",
@@ -28,7 +31,7 @@ const episodio1: Tarjeta = {
   title: "Episodio 1: ¿Puede la Inteligencia Artificial mejorar el aprendizaje?",
   autor: "Cristóbal Cobo",
   etiqueta: MENOS,
-  href: `${SITIO}/episodio-1-puede-la-inteligencia-artificial-mejorar-el-aprendizaje/`,
+  href: `${NOTA}/episodio-1-puede-la-inteligencia-artificial-mejorar-el-aprendizaje`,
 };
 const episodio2: Tarjeta = {
   id: "episodio-2",
@@ -36,7 +39,7 @@ const episodio2: Tarjeta = {
   title: "Episodio 2: La IA como Tutor, ¿apoyo o riesgo?",
   autor: "Cristóbal Cobo",
   etiqueta: MENOS,
-  href: `${SITIO}/episodio-2-la-ia-como-tutor-apoyo-o-riesgo/`,
+  href: `${NOTA}/episodio-2-la-ia-como-tutor-apoyo-o-riesgo`,
 };
 const episodio3: Tarjeta = {
   id: "episodio-3",
@@ -44,7 +47,7 @@ const episodio3: Tarjeta = {
   title: "Episodio 3: Pensamiento crítico en la era de la IA",
   autor: "Cristóbal Cobo",
   etiqueta: MENOS,
-  href: `${SITIO}/episodio-3-pensamiento-critico-en-la-era-de-la-ia/`,
+  href: `${NOTA}/episodio-3-pensamiento-critico-en-la-era-de-la-ia`,
 };
 const tecnologia: Tarjeta = {
   id: "tecnologia-procesos",
@@ -52,7 +55,7 @@ const tecnologia: Tarjeta = {
   title: "¿Cómo la tecnología impulsa los procesos en la escuela?",
   autor: "Richard Culatta",
   etiqueta: MENOS,
-  href: `${SITIO}/como-la-tecnologia-impulsa-los-procesos-en-la-escuela/`,
+  href: `${NOTA}/como-la-tecnologia-impulsa-los-procesos-en-la-escuela`,
 };
 const escuelaCasa: Tarjeta = {
   id: "escuela-casa-y-mundo",
@@ -60,7 +63,7 @@ const escuelaCasa: Tarjeta = {
   title: "La escuela como casa y mundo: resignificando el sentido",
   autor: "Renato Opertti",
   etiqueta: CURRICULAR,
-  href: `${SITIO}/la-escuela-como-casa-y-mundo-resignificando-el-sentido/`,
+  href: `${NOTA}/la-escuela-como-casa-y-mundo-resignificando-el-sentido`,
 };
 const conectar: Tarjeta = {
   id: "conectar-pensar-educar",
@@ -68,7 +71,7 @@ const conectar: Tarjeta = {
   title: "Conectar, pensar y educar en tiempos complejos",
   autor: "Renato Opertti",
   etiqueta: CURRICULAR,
-  href: `${SITIO}/conectar-pensar-y-educar-en-tiempos-complejos/`,
+  href: `${NOTA}/conectar-pensar-y-educar-en-tiempos-complejos`,
 };
 const glocal: Tarjeta = {
   id: "educacion-glocal",
@@ -76,7 +79,7 @@ const glocal: Tarjeta = {
   title: "Educación Global: Entre lo local y lo global",
   autor: "Renato Opertti",
   etiqueta: CURRICULAR,
-  href: `${SITIO}/educacion-global-entre-lo-local-y-lo-global/`,
+  href: `${NOTA}/educacion-global-entre-lo-local-y-lo-global`,
 };
 
 export const ideas: Tarjeta[] = [
@@ -132,6 +135,32 @@ export const ideas: Tarjeta[] = [
   },
 ];
 
+// Episodios de la serie con Gregorio Luri, como en sumunlatam.com/ideas-que-impulsan-la-evolucion-educativa.
+export const episodiosLuri: Tarjeta[] = [
+  ...ideas.filter((tarjeta) => tarjeta.episodio),
+  {
+    id: "luri-3",
+    image: `${IMG}/ideas/episodio-3.webp`,
+    episodio: "Episodio 3 | Gregorio Luri: Las grandes preguntas de la educación",
+    title: "Sobre el arte de leer y escribir",
+    autor: "Gregorio Luri",
+    etiqueta: IDEAS,
+    proximamente: true,
+  },
+  {
+    id: "luri-4",
+    image: `${IMG}/ideas/episodio-4.webp`,
+    episodio: "Episodio 4 | Gregorio Luri: Las grandes preguntas de la educación",
+    title: "Educar para el futuro sin perder el rumbo Familias + IA + propósito educativo",
+    autor: "Gregorio Luri",
+    etiqueta: IDEAS,
+    proximamente: true,
+  },
+];
+
+// Cápsulas cortas de Gregorio Luri ("Sigue explorando las ideas de Gregorio Luri").
+export const ideasLuri: Tarjeta[] = ideas.filter((tarjeta) => !tarjeta.episodio);
+
 // Filtros de "Novedades | Conversaciones Sumun", con el mismo contenido y orden que el sitio publicado.
 export const filtros: { label: string; tarjetas: Tarjeta[] }[] = [
   { label: "Ver todo", tarjetas: [episodio1, episodio2, episodio3, escuelaCasa, tecnologia, conectar, glocal] },
@@ -144,7 +173,7 @@ export const filtros: { label: string; tarjetas: Tarjeta[] }[] = [
         title: "Sumun Talks: Padres, hijos e Inteligencia Artificial ¿Cómo encontrar el equilibrio?",
         autor: "Cristóbal Cobo",
         etiqueta: TALKS,
-        href: `${SITIO}/sumun-talks-padres-hijos-e-inteligencia-artificial-como-encontrar-el-equilibrio/`,
+        href: `${NOTA}/sumun-talks-padres-hijos-e-inteligencia-artificial-como-encontrar-el-equilibrio`,
       },
       {
         id: "talks-rol-maestro",
@@ -152,7 +181,7 @@ export const filtros: { label: string; tarjetas: Tarjeta[] }[] = [
         title: "Sumun Talks: El rol del maestro en la personalización del aprendizaje | Cristobal Cobo",
         autor: "Cristóbal Cobo",
         etiqueta: TALKS,
-        href: `${SITIO}/sumun-talks-el-rol-del-maestro-en-la-personalizacion-del-aprendizaje-cristobal-cobo/`,
+        href: `${NOTA}/sumun-talks-el-rol-del-maestro-en-la-personalizacion-del-aprendizaje-cristobal-cobo`,
       },
     ],
   },
@@ -167,7 +196,7 @@ export const filtros: { label: string; tarjetas: Tarjeta[] }[] = [
         title: "La cultura como suelo del aprendizaje",
         autor: "Gregorio Luri | Ernesto Núñez",
         etiqueta: CULTURA,
-        href: `${SITIO}/la-cultura-como-suelo-del-aprendizaje/`,
+        href: `${NOTA}/la-cultura-como-suelo-del-aprendizaje`,
       },
       {
         id: "cultura",
@@ -175,7 +204,7 @@ export const filtros: { label: string; tarjetas: Tarjeta[] }[] = [
         title: "Cultura",
         autor: "Jorge Llaguno",
         etiqueta: CULTURA,
-        href: `${SITIO}/cultura/`,
+        href: `${NOTA}/cultura`,
       },
       {
         id: "cultura-alto-rendimiento",
@@ -183,7 +212,7 @@ export const filtros: { label: string; tarjetas: Tarjeta[] }[] = [
         title: "Cultura de alto rendimiento",
         autor: "Jorge Llaguno",
         etiqueta: CULTURA,
-        href: `${SITIO}/cultura-de-alto-rendimiento/`,
+        href: `${NOTA}/cultura-de-alto-rendimiento`,
       },
       {
         id: "cultura-mentalidad-abierta",
@@ -191,7 +220,7 @@ export const filtros: { label: string; tarjetas: Tarjeta[] }[] = [
         title: "Cultura de Mentalidad abierta",
         autor: "Jorge Llaguno",
         etiqueta: CULTURA,
-        href: `${SITIO}/cultura-de-mentalidad-abierta/`,
+        href: `${NOTA}/cultura-de-mentalidad-abierta`,
       },
     ],
   },

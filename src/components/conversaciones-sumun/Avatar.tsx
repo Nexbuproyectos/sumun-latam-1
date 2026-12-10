@@ -23,6 +23,9 @@ const autores: Record<string, Autor> = {
     foto: { w: 99.88, h: 133.04, left: 0, top: -4.46 },
   },
   "Renato Opertti": { src: `${A}/opertti.webp`, width: 240, height: 165, caja: { w: 152.73, h: 105, left: -31.77, top: -5 } },
+  // Cobo y Llaguno: fotos cuadradas del sitio anterior, ya encuadradas.
+  "Cristóbal Cobo": { src: `${A}/cobo.webp`, width: 48, height: 48, caja: { w: 100, h: 100, left: 0, top: 0 } },
+  "Jorge Llaguno": { src: `${A}/llaguno.webp`, width: 48, height: 48, caja: { w: 100, h: 100, left: 0, top: 0 } },
   "Richard Culatta": { src: `${A}/culatta.webp`, width: 240, height: 360, caja: { w: 117.74, h: 142.73, left: -8.71, top: 3.19 } },
 };
 

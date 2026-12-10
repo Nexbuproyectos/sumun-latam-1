@@ -1,12 +1,26 @@
+"use client";
+
+import { useState } from "react";
+
+import { BuscadorNotas, filtrarNotas } from "./BuscadorNotas";
 import styles from "./notas.module.css";
 import type { Nota } from "./tipos";
 
 // Grilla de notas de prensa: foto, píldoras "Prensa escrita" / "Prensa", título y bajada.
-export function PrensaGrid({ notas }: { notas: Nota[] }) {
+export function PrensaGrid({ notas, destacadas = [] }: { notas: Nota[]; destacadas?: Nota[] }) {
+  const [busqueda, setBusqueda] = useState("");
+  const visibles = filtrarNotas(notas, busqueda, destacadas);
+
   return (
     <section className={styles.section} aria-label="Sumun en los medios">
+      <BuscadorNotas valor={busqueda} onCambio={setBusqueda} etiqueta="Buscar en prensa" resultados={visibles.length} />
+
+      {visibles.length === 0 ? (
+        <p className={styles.vacio}>No encontramos notas de prensa con esa búsqueda. Prueba con otras palabras.</p>
+      ) : null}
+
       <ul className={styles.grid}>
-        {notas.map((nota) => {
+        {visibles.map((nota) => {
           const Enlace = nota.href ? "a" : "span";
           const props = nota.href ? { href: nota.href, target: "_blank", rel: "noopener noreferrer" } : {};
           return (

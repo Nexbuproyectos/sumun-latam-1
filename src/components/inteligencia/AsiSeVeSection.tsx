@@ -26,9 +26,9 @@ const veloMaestra2 = radialSvg(
 
 // Tarjetas "Ayuda curricular" apiladas (atrás → adelante).
 const pildoras = [
-  { style: { ...at(57.51, 456.14, 244.97, 60.53), opacity: 0.4, borderRadius: 13.6 }, title: "Ciencias", sub: "Fisica, química, biologia y astronomia", scale: 0.81, color: "#0a857e", icon: "mae-atom-a.svg", iw: 23.8788 },
-  { style: { ...at(39.37, 436.34, 283.85, 70.14), opacity: 0.89, borderRadius: 15.76 }, title: "Ciencias", sub: "Fisica, química, biologia y astronomia", scale: 0.94, color: "#0a857e", icon: "mae-atom-b.svg", iw: 27.6692 },
-  { style: { ...at(29, 415.14, 302, 74.63), borderRadius: 16.77 }, title: "Ayuda curricular", sub: "Fisica, química, biologia y más...", scale: 1, color: "#fff", icon: "mae-search.svg", iw: 36.2314, front: true },
+  { style: { ...at(57.51, 456.14, 244.97, 60.53), opacity: 0.4, borderRadius: 13.6 } },
+  { style: { ...at(39.37, 436.34, 283.85, 70.14), opacity: 0.89, borderRadius: 15.76 } },
+  { style: { ...at(29, 415.14, 302, 74.63), borderRadius: 16.77 }, title: "Ayuda curricular", sub: "Fisica, química, biologia y más...", color: "#fff", icon: "mae-search.svg", iw: 36.2314, front: true },
 ];
 
 export function AsiSeVeSection() {
@@ -80,24 +80,29 @@ export function AsiSeVeSection() {
               </span>
               <span className={styles.veloRadial} style={{ ...at(-14, 0, 425, 599), backgroundImage: veloMaestra2 }} />
               <span className={styles.bandaDifusa} style={at(-290, -71, 1342, 257)} />
+              {/* Solo la píldora de adelante lleva contenido; las de atrás son capas que asoman debajo. */}
               {pildoras.map((p) => (
                 <span
                   key={p.style.top as number}
                   className={p.front ? `${styles.pildora} ${styles.pildoraFrente}` : styles.pildora}
                   style={p.style}
                 >
-                  <span
-                    className={p.front ? `${styles.tile} ${styles.tileFrente}` : styles.tile}
-                    style={{ opacity: p.front ? 1 : 0.4, width: 60.87 * p.scale, height: 61.87 * p.scale, left: 9.22 * p.scale, top: 6.71 * p.scale, borderRadius: 18 * p.scale }}
-                  >
-                    <img loading="lazy" decoding="async" src={`${I}/${p.icon}`} alt="" width={p.iw} height={p.iw} />
-                  </span>
-                  <span className={styles.pildoraTitle} style={{ color: p.color, fontSize: 17.47 * p.scale, left: 81.6 * p.scale, top: 16 * p.scale }}>
-                    {p.title}
-                  </span>
-                  <span className={styles.pildoraSub} style={{ color: p.color, fontSize: 11.65 * p.scale, left: 82 * p.scale, top: 41 * p.scale }}>
-                    {p.sub}
-                  </span>
+                  {p.front && (
+                    <>
+                      <span
+                        className={`${styles.tile} ${styles.tileFrente}`}
+                        style={{ width: 60.87, height: 61.87, left: 9.22, top: 6.71, borderRadius: 18 }}
+                      >
+                        <img loading="lazy" decoding="async" src={`${I}/${p.icon}`} alt="" width={p.iw} height={p.iw} />
+                      </span>
+                      <span className={styles.pildoraTitle} style={{ color: p.color, fontSize: 17.47, left: 81.6, top: 16 }}>
+                        {p.title}
+                      </span>
+                      <span className={styles.pildoraSub} style={{ color: p.color, fontSize: 11.65, left: 82, top: 41 }}>
+                        {p.sub}
+                      </span>
+                    </>
+                  )}
                 </span>
               ))}
             </div>

@@ -1,20 +1,24 @@
-import { Geist, Inter, Montserrat } from "next/font/google";
+import localFont from "next/font/local";
 
-// Tipografías que solo usa la landing de Masterclass: se cargan en esta página y no en todo el sitio.
-export const montserrat = Montserrat({
+// Tipografías que solo usan Masterclass, Diagnóstico e Inglés: se cargan en esas páginas y no en todo el sitio.
+// Alojadas en el repo (subset latino, variables) para que el build no dependa de Google Fonts.
+export const montserrat = localFont({
+  src: "./fonts/montserrat-latin.woff2",
   variable: "--font-montserrat",
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
+  weight: "400 800",
+  display: "swap",
 });
 
-export const geist = Geist({
+export const geist = localFont({
+  src: "./fonts/geist-latin.woff2",
   variable: "--font-geist",
-  subsets: ["latin"],
-  weight: ["400", "600"],
+  weight: "400 600",
+  display: "swap",
 });
 
-export const inter = Inter({
+export const inter = localFont({
+  src: "./fonts/inter-latin.woff2",
   variable: "--font-inter",
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
+  weight: "400 700",
+  display: "swap",
 });

@@ -1,24 +1,32 @@
 import type { Metadata } from "next";
-import { Figtree, Manrope, Roboto } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const figtree = Figtree({
+/*
+ * Fuentes alojadas en el repo (subset latino de Google Fonts, variables).
+ * Con next/font/google el build en Render tenía que descargarlas y fallaba cuando Google no respondía
+ * ("Can't resolve '@vercel/turbopack-next/internal/font/google/font'").
+ */
+const figtree = localFont({
+  src: "./fonts/figtree-latin.woff2",
   variable: "--font-figtree",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: "400 800",
+  display: "swap",
 });
 
-const manrope = Manrope({
+const manrope = localFont({
+  src: "./fonts/manrope-latin.woff2",
   variable: "--font-manrope",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
+  weight: "300 800",
+  display: "swap",
 });
 
 // Solo para los créditos del footer (así está en el diseño).
-const roboto = Roboto({
+const roboto = localFont({
+  src: "./fonts/roboto-latin.woff2",
   variable: "--font-roboto",
-  subsets: ["latin"],
-  weight: ["400"],
+  weight: "400",
+  display: "swap",
 });
 
 export const metadata: Metadata = {

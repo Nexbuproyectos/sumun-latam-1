@@ -202,6 +202,37 @@ button.panelLink {
   line-height: 1.3;
 }
 
+.dropdownList:has(.dropdownGroup) {
+  min-width: 420px;
+}
+
+/* "Beneficios por perfil": bloque en dos columnas bajo los links del desplegable. */
+.dropdownGroup {
+  margin-top: 6px;
+  padding-top: 12px;
+  border-top: 1px solid #ebebeb;
+}
+
+.dropdownGroupTitle {
+  margin: 0 0 4px;
+  padding: 0 14px;
+  color: #0083af;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.dropdownGroupGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 .dropdownLinkActive .dropdownLabel,
 .panelSubLink.dropdownLinkActive {
   color: #0083af;
@@ -544,6 +575,17 @@ button.panelLink {
   font-family: var(--font-manrope), sans-serif;
   font-size: 15px;
   font-weight: 600;
+}
+
+.panelSubGroup {
+  margin-top: 10px;
+  padding: 6px 0 2px;
+  color: #0083af;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .panelDemo {

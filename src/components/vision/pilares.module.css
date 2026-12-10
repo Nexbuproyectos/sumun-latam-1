@@ -205,6 +205,14 @@
 }
 
 @media (max-width: 1340px) {
+  /* Pestañas más compactas: a 20px la de "Menos pantallas…" se montaba sobre el título del panel. */
+  .tab,
+  .tabActive {
+    padding-right: 20px;
+    padding-left: 20px;
+    font-size: 16px;
+  }
+
   .visualHighTech,
   .visualCurricular {
     zoom: 0.85;
@@ -221,7 +229,8 @@
   }
 }
 
-@media (max-width: 1100px) {
+/* Apilado desde 1240: entre 1100 y 1240 los mockups tapaban el texto del panel. */
+@media (max-width: 1240px) {
   .section {
     margin-top: 80px;
   }

@@ -14,7 +14,9 @@ type Mega = {
   text: string;
   feature: { image: string; title: string; text: string; href: string; cta: string };
 };
-type NavItem = { label: string; href: string; items?: SubItem[]; mega?: Mega };
+// Bloque extra dentro del desplegable simple (p. ej. "Beneficios por perfil" en Visión del producto).
+type Group = { label: string; items: SubItem[] };
+type NavItem = { label: string; href: string; items?: SubItem[]; group?: Group; mega?: Mega };
 
 // Las secciones sin página propia llevan a su bloque del home (ancla).
 const navItems: NavItem[] = [
@@ -28,6 +30,16 @@ const navItems: NavItem[] = [
       { label: "Cultura de la evolución", href: "/cultura-de-la-evolucion", description: "Mucho más que solo ambiente" },
       { label: "Inglés", href: "/ingles", description: "Sumun + Richmond Solution" },
     ],
+    // Landings por perfil (las mismas que enlaza "Para quién es Sumun" en el home).
+    group: {
+      label: "Beneficios por perfil",
+      items: [
+        { label: "Directivos", href: "/para-directivos", description: "Decidir a tiempo" },
+        { label: "Maestros", href: "/para-maestros", description: "Enfoque + tiempo" },
+        { label: "Familias", href: "/para-familias", description: "Confianza + acompañamiento" },
+        { label: "Estudiantes", href: "/para-estudiantes", description: "Autonomía + seguridad" },
+      ],
+    },
   },
   {
     label: "Conversaciones Sumun",
@@ -94,18 +106,20 @@ const PILL_ROUTES = [
   "/congreso",
 ];
 
+const subItems = (item: NavItem) => [...(item.items ?? []), ...(item.group?.items ?? [])];
+
 // Todas las páginas del menú (sin anclas ni duplicados), para precargarlas.
 const PREFETCH_ROUTES = Array.from(
   new Set(
     navItems
-      .flatMap((item) => [item.href, ...(item.items ?? []).map((sub) => sub.href)])
+      .flatMap((item) => [item.href, ...subItems(item).map((sub) => sub.href)])
       .filter(isInternal)
       .map((href) => href.split("#")[0] || "/"),
   ),
 );
 
 function isActive(item: NavItem, pathname: string) {
-  return item.items ? item.items.some((sub) => sub.href === pathname) : item.href === pathname;
+  return item.items ? subItems(item).some((sub) => sub.href === pathname) : item.href === pathname;
 }
 
 export function Header() {
@@ -176,9 +190,9 @@ export function Header() {
   const openMenu = (label: string) => {
     window.clearTimeout(closeTimer.current);
     setMenu(label);
-    navItems
-      .find((item) => item.label === label)
-      ?.items?.filter((sub) => isInternal(sub.href))
+    const found = navItems.find((item) => item.label === label);
+    (found ? subItems(found) : [])
+      .filter((sub) => isInternal(sub.href))
       .forEach((sub) => {
         router.prefetch(sub.href.split("#")[0] || "/");
         // Y sus imágenes principales, para que al hacer click la página entre sin esperar.
@@ -308,6 +322,26 @@ export function Header() {
                           </Link>
                         </li>
                       ))}
+                      {item.group ? (
+                        <li className={styles.dropdownGroup}>
+                          <p className={styles.dropdownGroupTitle}>{item.group.label}</p>
+                          <ul className={styles.dropdownGroupGrid}>
+                            {item.group.items.map((sub) => (
+                              <li key={sub.label}>
+                                <Link
+                                  href={sub.href}
+                                  className={sub.href === pathname ? `${styles.dropdownLink} ${styles.dropdownLinkActive}` : styles.dropdownLink}
+                                  tabIndex={expanded ? 0 : -1}
+                                  onClick={() => setMenu(null)}
+                                >
+                                  <span className={styles.dropdownLabel}>{sub.label}</span>
+                                  {sub.description ? <span className={styles.dropdownDesc}>{sub.description}</span> : null}
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        </li>
+                      ) : null}
                     </ul>
                   </div>
                 )}
@@ -378,6 +412,24 @@ export function Header() {
                       </Link>
                     </li>
                   ))}
+                  {item.group ? (
+                    <>
+                      <li className={styles.panelSubGroup}>
+                        {item.group.label}
+                      </li>
+                      {item.group.items.map((sub) => (
+                        <li key={sub.label}>
+                          <Link
+                            href={sub.href}
+                            className={sub.href === pathname ? `${styles.panelSubLink} ${styles.dropdownLinkActive}` : styles.panelSubLink}
+                            onClick={() => setOpen(false)}
+                          >
+                            {sub.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </>
+                  ) : null}
                 </ul>
               </div>
             );

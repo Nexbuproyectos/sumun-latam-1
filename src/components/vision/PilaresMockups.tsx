@@ -142,3 +142,44 @@ export function CurricularMockup() {
     </div>
   );
 }
+
+const C = "/images/cultura";
+
+// Los cuatro pilares que nombra el texto de Cultura de la evolución.
+const pilaresCultura = [
+  { label: "Esfuerzo", sub: "como hábito", icon: "i-trophy.svg" },
+  { label: "Impulso colectivo", sub: "como motor", icon: "i-people.svg" },
+  { label: "Balance emocional", sub: "como base", icon: "i-heart.svg" },
+  { label: "Inspiración", sub: "como horizonte", icon: "i-idea.svg" },
+];
+
+/* Cultura de la evolución: sin diseño propio en Figma; comunidad + los cuatro pilares (472 × 515). */
+export function CulturaMockup() {
+  return (
+    <div className={styles.cultura} aria-hidden="true">
+      <div className={styles.cuFondo} />
+      <img
+        loading="lazy"
+        decoding="async"
+        className={styles.cuFoto}
+        src={`${C}/hero-fotos.png`}
+        alt=""
+        width={1920}
+        height={1462}
+      />
+      <ul className={styles.cuPilares}>
+        {pilaresCultura.map((p) => (
+          <li key={p.label} className={styles.cuPilar}>
+            <span className={styles.cuIcono}>
+              <img loading="lazy" decoding="async" src={`${C}/${p.icon}`} alt="" width={24} height={24} />
+            </span>
+            <span className={styles.cuTexto}>
+              <strong>{p.label}</strong>
+              {p.sub}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}

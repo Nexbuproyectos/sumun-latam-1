@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 
-import { CurricularMockup, HighTechMockup } from "./PilaresMockups";
+import { CulturaMockup, CurricularMockup, HighTechMockup } from "./PilaresMockups";
 import styles from "./pilares.module.css";
 
 type Pilar = {
@@ -13,7 +13,7 @@ type Pilar = {
   subtitle?: string;
   text: string;
   link: { label: string; href: string };
-  mockup: "high-tech" | "curricular" | null;
+  mockup: "high-tech" | "curricular" | "cultura";
 };
 
 // Orden y textos según los comentarios del cliente en Figma (Sumun – ext, octubre 2026):
@@ -36,13 +36,13 @@ const pilares: Pilar[] = [
     mockup: "high-tech",
   },
   {
-    // En Figma este pilar no tiene diseño propio (sin mockup).
+    // En Figma este pilar no tiene diseño propio: visual armado con fotos e íconos de /cultura-de-la-evolucion.
     id: "cultura",
     label: "Cultura de la evolución",
     title: "Convertimos cada experiencia de aprendizaje en una oportunidad para avanzar.",
     text: "Nuestro enfoque se apoya en cuatro pilares que movilizan a toda la comunidad educativa: el esfuerzo como hábito, el impulso colectivo como motor, el balance emocional como base y la inspiración como horizonte. Así se generan entornos donde el aprendizaje cobra sentido y el crecimiento se vuelve una experiencia común.",
     link: { label: "Conocer más sobre Cultura de la evolución", href: "/cultura-de-la-evolucion" },
-    mockup: null,
+    mockup: "cultura",
   },
 ];
 
@@ -119,18 +119,18 @@ export function PilaresSection() {
           </Link>
         </div>
 
-        {pilar.mockup ? (
-          <div
-            key={`${pilar.id}-mockup`}
-            className={
-              pilar.mockup === "high-tech"
-                ? styles.visualHighTech
-                : styles.visualCurricular
-            }
-          >
-            {pilar.mockup === "high-tech" ? <HighTechMockup /> : <CurricularMockup />}
-          </div>
-        ) : null}
+        <div
+          key={`${pilar.id}-mockup`}
+          className={pilar.mockup === "high-tech" ? styles.visualHighTech : styles.visualCurricular}
+        >
+          {pilar.mockup === "high-tech" ? (
+            <HighTechMockup />
+          ) : pilar.mockup === "curricular" ? (
+            <CurricularMockup />
+          ) : (
+            <CulturaMockup />
+          )}
+        </div>
       </div>
     </section>
   );
